@@ -558,6 +558,7 @@ async function sendKinan(text){
 }
 
 /* ---------- boot ---------- */
+if(!S.m1){const n0=S.goals.length;S.goals=S.goals.filter(g=>{const n=String(nm(g.n));return!(num(g.target)===100000||/100\s*(ألف|الف|,?000)/.test(n)||/احتياط|reserve/i.test(n))});S.m1=1;persist();if(S.goals.length<n0)setTimeout(()=>toast('🧹 '+(S.lang==='ar'?'شلت الأهداف المكررة':'Removed duplicate goals')),600)}
 render();
 if(!S.setup)setup();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
