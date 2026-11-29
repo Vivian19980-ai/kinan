@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#120b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كنان">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>كنان المالي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<style>
+/* VOICE: playful, warm, frank — a pocket money buddy
+   IDEA: a night-time wallet; one glowing balance card
+   PICTURE: the gradient balance card with the reserve ring
+   COLOUR and TYPE: night purple, coral gradient, mint/rose/gold/violet; Readex Pro
+   LAYOUT: phone app — header, scroll view, bottom tabs, floating + */
+:root{color-scheme:dark;--bg:#120b18;--card:#1d1326;--card2:#261a31;--line:#33243f;--ink:#f6eefa;--mute:#a996b5;--in:#7ee8b5;--out:#ff7a93;--tr:#ffd166;--vi:#9b7bff;--grad:linear-gradient(135deg,#7b3fe4 0%,#d9479b 55%,#ff8a6b 100%);--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+body{padding-top:var(--st);min-height:100vh;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}
+.hdr h1{font-size:20px;margin:0;font-weight:600}.hdr small{color:var(--mute);font-size:13px;display:block}
+.icbtn{width:40px;height:40px;border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:17px;margin-inline-start:6px}
+main{padding:6px 16px calc(110px + var(--sb))}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px}
+.bal{background:var(--grad);border-radius:28px;padding:20px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 40px #d9479b40;margin-bottom:12px;animation:pop .5s ease}
+.bal .l{flex:1}.bal .k{font-size:13px;opacity:.9}.bal .v{font-size:clamp(30px,9vw,40px);font-weight:700;line-height:1.1;direction:ltr;text-align:start}
+.bal .s{font-size:13px;margin-top:8px;background:#0000002e;border-radius:12px;padding:6px 10px;display:inline-block}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row2 .card{margin:0}
+.lbl{font-size:13px;color:var(--mute)}.big{font-size:22px;font-weight:600;direction:ltr;text-align:start}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px}
+h2{font-size:16px;margin:18px 4px 8px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+h2 button{font-size:13px;color:var(--vi);font-weight:500}
+.it{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
+.em{width:40px;height:40px;border-radius:13px;background:var(--card2);display:grid;place-items:center;font-size:19px;flex:none}
+.it .t{flex:1}.it .t b{font-weight:500;display:block;font-size:15px}.it .t span{font-size:12px;color:var(--mute)}
+.amt{font-weight:600;direction:ltr;white-space:nowrap}
+.pill{font-size:12px;padding:6px 12px;border-radius:20px;background:var(--card2);font-weight:500;white-space:nowrap}
+.pill.go{background:var(--in);color:#0b2a1b}.pill.del{color:var(--out)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);font-size:14px}.chip.on{background:var(--vi);color:#fff}
+.day{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:14px 6px 4px}
+.empty{color:var(--mute);text-align:center;padding:20px 10px;font-size:14px}
+nav{position:fixed;inset-inline:0;bottom:0;background:#1a1122ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + var(--sb));border-top:1px solid var(--line);z-index:5}
+nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);gap:2px;min-height:44px}
+nav button span{font-size:21px;filter:grayscale(1);opacity:.7}nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
+.fab{position:fixed;bottom:calc(78px + var(--sb));inset-inline-end:20px;width:62px;height:62px;border-radius:22px;background:var(--grad);font-size:32px;color:#fff;box-shadow:0 10px 30px #d9479b66;z-index:6;display:grid;place-items:center}
+.sheetbg{position:fixed;inset:0;background:#000a;z-index:20;display:none}.sheetbg.on{display:block}
+.sheet{visibility:hidden;position:fixed;inset-inline:0;bottom:0;background:var(--card);border-radius:28px 28px 0 0;padding:10px 18px calc(18px + var(--sb));z-index:21;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .28s ease,visibility .28s}
+.sheet.on{transform:none;visibility:visible}
+.grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:16px;padding:4px;gap:4px}
+.seg button{padding:10px 4px;border-radius:12px;font-size:14px}.seg button.on{background:var(--card2);font-weight:600}
+.disp{font-size:44px;font-weight:700;text-align:center;margin:12px 0 4px;direction:ltr}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.cat{background:var(--bg);border-radius:16px;padding:9px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid transparent}
+.cat span{font-size:22px}.cat.on{border-color:var(--vi);background:var(--card2)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;margin-top:8px}
+.pad button{background:var(--bg);border-radius:16px;font-size:24px;padding:12px 0;font-weight:500}
+.pad button:active{background:var(--card2)}
+.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px "Readex Pro",sans-serif;color:var(--ink);outline:none}
+.inp:focus{border-color:var(--vi)}
+.btn{width:100%;background:var(--grad);color:#fff;border-radius:16px;padding:15px;font-size:17px;font-weight:600;margin-top:12px}
+.btn2{width:100%;background:var(--card2);border-radius:16px;padding:13px;font-size:15px;margin-top:8px}
+.warn{background:#ffd16622;border:1px solid var(--tr);border-radius:16px;padding:12px;margin-top:10px;font-size:14px}
+.fld{margin:10px 0}.fld label{display:block;font-size:13px;color:var(--mute);margin-bottom:5px}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px}.chk input{width:22px;height:22px;accent-color:var(--vi)}
+.toast{position:fixed;top:calc(14px + var(--st));inset-inline:16px;background:var(--card2);border:1px solid var(--vi);border-radius:18px;padding:14px 16px;z-index:40;font-size:15px;transform:translateY(-160%);transition:transform .3s ease;text-align:center}
+.toast.on{transform:none}
+.chat{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.msg{max-width:86%;padding:11px 14px;border-radius:20px;font-size:15px;white-space:pre-wrap;word-wrap:break-word;-webkit-user-select:text;user-select:text}
+.msg.u{align-self:flex-end;background:var(--vi);color:#fff;border-end-end-radius:6px}
+.msg.k{align-self:flex-start;background:var(--card);border-end-start-radius:6px}
+.msg.k .sp{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.compose{position:fixed;inset-inline:0;bottom:calc(64px + var(--sb));padding:8px 12px;background:var(--bg);display:flex;gap:8px;align-items:flex-end;z-index:4;border-top:1px solid var(--line)}
+.compose textarea{flex:1;resize:none;max-height:120px}
+.send{width:48px;height:48px;border-radius:16px;background:var(--grad);font-size:20px;flex:none;color:#fff}
+.mic{width:48px;height:48px;border-radius:16px;background:var(--card2);font-size:20px;flex:none}.mic.live{background:var(--out)}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin:4px 0 8px}
+.ring{flex:none;position:relative;width:84px;height:84px}.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;text-align:center;line-height:1.1}
+.ring b small{display:block;font-size:10px;font-weight:400;opacity:.9}
+.step{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.step:last-child{border:0}
+.step input{width:22px;height:22px;accent-color:var(--in);flex:none}.step .x{flex:1}.step.done .x{text-decoration:line-through;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin:6px 4px}
+.rule{padding:7px 0;font-size:14px;border-bottom:1px solid var(--line)}.rule:last-child{border:0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="hdr"><div><h1 id="greet"></h1><small id="today"></small></div><div style="display:flex"><button class="icbtn" id="langBtn" aria-label="Language"></button><button class="icbtn" id="setBtn" aria-label="Settings">⚙️</button></div></div>
+<main id="view"></main>
+<button class="fab" id="fab" aria-label="Add">+</button>
+<nav id="nav"></nav>
+<div class="sheetbg" id="sbg"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+/* ---------- text ---------- */
+const L={ar:{
+ morning:'صباح الخير يا فيفيان ☀️',evening:'مسا الخير يا فيفيان 🌙',afternoon:'نهارك سعيد يا فيفيان 🌤️',
+ home:'الرئيسية',log:'السجل',goals:'الأهداف',kinan:'كنان',guide:'دليلي',
+ myMoney:'مصاريّ أنا',reserve:'الاحتياطي',short:'الاحتياطي ناقص {x}',full:'الاحتياطي كامل، ضايل من الخرجية {y}',paused:'الخرجية موقفة لحد ما يكمل الاحتياطي',
+ spentM:'صرفت هالشهر',budget:'من ميزانية {x}',noBudget:'حطي ميزانية شهرية من الإعدادات',incomeM:'دخلك هالشهر',trustHeld:'أمانات موكلين {x} — مش إلك',
+ coming:'جاي قريب',latest:'آخر الحركات',seeAll:'الكل',nothing:'ولا إشي لهلأ',
+ spent:'صرفت',received:'قبضت',trust:'أمانة موكل',note:'ملاحظة (اختياري)',save:'احفظ',
+ over300:'هاي فوق 300 دينار. قاعدتك بتقول: اسألي كنان أول 🤔',askFirst:'اسأل كنان أول',saveAnyway:'احفظ هيك هيك',
+ saved:['تمام! انحفظت ✨','سجلتها، شطورة 💪','اوكي، مسجلة 📝','وصلت! 🎯'],newBal:'رصيدك هلأ',
+ all:'الكل',exp:'مصاريف',inc:'دخل',tr:'أمانات',dues:'مستحقات وموكلين',obl:'التزامات',
+ del:'احذف',sure:'متأكدة؟',got:'قبضت',paid:'دفعت',addDue:'+ مستحق جديد',addBill:'+ التزام جديد',
+ name:'الاسم',amount:'المبلغ',date:'التاريخ',cond:'شرط أو ملاحظة',inPlan:'محسوب بالخطة',hold:'موقف',recurring:'بيتكرر كل شهر',category:'التصنيف',
+ collected:'انقبض',expected:'متوقع',onHold:'موقف',due:'مستحق',overdue:'متأخر',
+ goalsT:'أهدافي',addGoal:'+ هدف جديد',addStep:'+ خطوة',target:'الهدف',savedAmt:'المجموع لهلأ',addMoney:'+ زيدي مبلغ',edit:'عدّلي',
+ r3:'الاحتياطي (3 أشهر)',r6:'الاحتياطي الكامل (6 أشهر)',mom:'مشتريات لماما',k100:'أول 100,000 دينار',office:'صندوق المكتب',
+ jo:'تسجيل شركة محاماة مدنية بالأردن',us:'شركة أمريكية لـ The Legal Gallery',stepsCost:'مجموع التكاليف',
+ kHi:'أهلين! أنا كنان، مستشارك المالي 💜 اسأليني قبل ما تصرفي، أو احكيلي "صرفت 15 أكل" وأنا بسجلها.',
+ sug:['قديش بقدر أصرف هالأسبوع؟','بقدر أشتري إشي ب 150؟','وين بتروح مصاريّ هالشهر؟','كيف وضع الاحتياطي؟'],
+ type:'اكتبي لكنان...',micHint:'🎙️ للحكي: اضغطي المايك على كيبورد الآيفون',thinking:'كنان بيفكر...',
+ noKey:'كنان محتاج مفتاح الـ API. افتحي ⚙️ الإعدادات وحطيه هناك.',noCredit:'خلص رصيد الـ API، فكنان ساكت. باقي التطبيق شغال عادي. إذا بدك إياه يرجع: اشتري رصيد من console.anthropic.com أو حوليه لاشتراك Claude.',keyBad:'المفتاح مش مزبوط. تأكدي منه بالإعدادات.',netErr:'في مشكلة بالنت، جربي كمان شوي.',
+ speak:'🔊 اسمعي',autoSpeak:'كنان يقرأ ردوده بصوت',
+ standing:'وين واقفة اليوم',rules:'قواعدي',fixed:'المصاريف الثابتة',addFixed:'+ مصروف ثابت',monthly:'شهري',yearly:'سنوي',dayOf:'يوم الاستحقاق',month:'الشهر (للسنوي)',freq:'كل',
+ dated:'جاي بالتواريخ',risks:'ثغرات ومخاطر',tax:'ملاحظات الضريبة (المصدر الوحيد لكنان وباسل)',taxPh:'الصقي هون ملاحظات الضريبة من دليلك، مع أرقام المواد...',plans:'خطط الشركتين',disclaimer:'هاي مش استشارة ضريبية مرخصة. للقرارات الكبيرة اسألي المحاسب.',
+ ruleList:['الاحتياطي = 3 أشهر من المصاريف الثابتة','الخرجية بتوقف طول ما الاحتياطي ناقص','أي شرا فوق 300 دينار بيروح لكنان أول','أمانات الموكلين منفصلة، ومش محسوبة من رصيدك أبداً','مراجعة كل أحد، وملخص بأول كل شهر'],
+ settings:'الإعدادات',apiKey:'مفتاح الـ API (من console.anthropic.com)',keyPh:'sk-ant-...',keySaved:'المفتاح محفوظ على هاد التلفون بس ✅',model:'عقل كنان',mSmart:'ذكي (Opus 5.5) — حوالي 1.6 سنت للرسالة',mCheap:'موفّر (Haiku 5.5) — حوالي 0.04 سنت للرسالة',
+ budgetM:'الميزانية الشهرية',allowanceM:'الخرجية الشهرية',startDate:'تاريخ البداية',startOwn:'رصيدك أنا وقت البداية',startTrust:'أمانات الموكلين وقت البداية',reserveM:'كم شهر الاحتياطي',
+ spendM:'صرف كنان هالشهر (تقريباً)',backup:'نسخة احتياطية',copyB:'انسخي النسخة الاحتياطية',shareB:'احفظي ملف النسخة',restore:'رجّعي من نسخة',restorePh:'الصقي النسخة هون...',restored:'رجعت البيانات ✅',copied:'انسخت! الصقيها بمشروع قسطاس 📋',badBackup:'النسخة مش مزبوطة',
+ setupT:'أهلين بكنان المالي 💜',setupS:'خلينا نبلش: حطي من وين بدك تبلشي. بتقدري تغيريهم بعدين من الإعدادات.',start:'يلا نبلش',
+ sunday:'اليوم أحد: وقت المراجعة الأسبوعية 🗓️',sundayQ:'اعطيني مراجعة الأسبوع',first:'أول الشهر: وقت ملخص الشهر 📊',firstQ:'اعطيني ملخص الشهر اللي راح',ask:'اسألي كنان',
+ cancel:'إلغاء',close:'سكري',jd:'د.أ',
+ rShort:'الاحتياطي ناقص {x}',rOver:'الصرف فوق الميزانية بـ {x}',rLate:'{n} التزام متأخر',rDue:'{n} مستحق موكل متأخر',rTrust:'رصيد الأمانات بالسالب، راجعيه',rNone:'ما في مخاطر واضحة هلأ 👌',rNoFixed:'ما في مصاريف ثابتة مسجلة، فالاحتياطي مش محسوب'
+},en:{
+ morning:'Good morning, Vivian ☀️',evening:'Good evening, Vivian 🌙',afternoon:'Good afternoon, Vivian 🌤️',
+ home:'Home',log:'Log',goals:'Goals',kinan:'Kinan',guide:'My Guide',
+ myMoney:'My own money',reserve:'Reserve',short:'Reserve short by {x}',full:'Reserve full, allowance left {y}',paused:'Allowance paused until the reserve is full',
+ spentM:'Spent this month',budget:'of {x} budget',noBudget:'Set a monthly budget in Settings',incomeM:'Income this month',trustHeld:'Client trust {x} — not yours',
+ coming:'Coming up',latest:'Latest transactions',seeAll:'All',nothing:'Nothing yet',
+ spent:'Spent',received:'Received',trust:'Client trust',note:'Note (optional)',save:'Save',
+ over300:'That is over 300 JD. Your rule: ask Kinan first 🤔',askFirst:'Ask Kinan first',saveAnyway:'Save anyway',
+ saved:['Done! Saved ✨','Logged it 💪','Got it 📝','Recorded! 🎯'],newBal:'Balance now',
+ all:'All',exp:'Expenses',inc:'Income',tr:'Trust',dues:'Dues & clients',obl:'Obligations',
+ del:'Delete',sure:'Sure?',got:'Received',paid:'Paid',addDue:'+ New due',addBill:'+ New obligation',
+ name:'Name',amount:'Amount',date:'Date',cond:'Condition or note',inPlan:'Counted in the plan',hold:'On hold',recurring:'Repeats monthly',category:'Category',
+ collected:'Collected',expected:'Expected',onHold:'On hold',due:'Due',overdue:'Overdue',
+ goalsT:'My goals',addGoal:'+ New goal',addStep:'+ Step',target:'Target',savedAmt:'Saved so far',addMoney:'+ Add amount',edit:'Edit',
+ r3:'Reserve (3 months)',r6:'Full reserve (6 months)',mom:'Purchases for Mom',k100:'First 100,000 JD',office:'Office fund',
+ jo:'Register a Jordanian civil law-firm company',us:'US company for The Legal Gallery',stepsCost:'Total cost',
+ kHi:'Hi! I am Kinan, your money advisor 💜 Ask me before you spend, or tell me "spent 15 food" and I will log it.',
+ sug:['How much can I spend this week?','Can I buy something for 150?','Where is my money going this month?','How is the reserve doing?'],
+ type:'Message Kinan...',micHint:'🎙️ To talk: tap the mic on your iPhone keyboard',thinking:'Kinan is thinking...',
+ noKey:'Kinan needs an API key. Open ⚙️ Settings and paste it there.',noCredit:'API credit has run out, so Kinan is quiet. The rest of the app works as usual. To bring him back, buy credit at console.anthropic.com or switch him to your Claude plan.',keyBad:'The key is not right. Check it in Settings.',netErr:'Connection problem, try again shortly.',
+ speak:'🔊 Listen',autoSpeak:'Kinan reads replies aloud',
+ standing:'Where I stand today',rules:'My money rules',fixed:'Fixed expenses',addFixed:'+ Fixed expense',monthly:'Monthly',yearly:'Yearly',dayOf:'Due day',month:'Month (for yearly)',freq:'Every',
+ dated:'Coming up by date',risks:'Gaps and risks',tax:'Tax notes (the only source for Kinan and Basil)',taxPh:'Paste your tax notes here, with article numbers...',plans:'The two company plans',disclaimer:'This is not licensed tax advice. Ask the accountant for big decisions.',
+ ruleList:['Reserve = 3 months of fixed expenses','Allowance pauses while the reserve is short','Any purchase over 300 JD goes to Kinan first','Client trust money is separate and never counted in my balance','Review every Sunday, summary on the 1st of each month'],
+ settings:'Settings',apiKey:'API key (from console.anthropic.com)',keyPh:'sk-ant-...',keySaved:'Key saved on this phone only ✅',model:"Kinan's brain",mSmart:'Smart (Opus 5.5) — about 1.6¢ a message',mCheap:'Saver (Haiku 5.5) — about 0.04¢ a message',
+ budgetM:'Monthly budget',allowanceM:'Monthly allowance',startDate:'Start date',startOwn:'My own balance at start',startTrust:'Client trust at start',reserveM:'Reserve months',
+ spendM:'Kinan spend this month (approx.)',backup:'Backup',copyB:'Copy backup',shareB:'Save backup file',restore:'Restore from backup',restorePh:'Paste the backup here...',restored:'Data restored ✅',copied:'Copied! Paste it in your قسطاس project 📋',badBackup:'That backup is not valid',
+ setupT:'Welcome to Kinan Finance 💜',setupS:'Let us start: enter your starting point. You can change these later in Settings.',start:"Let's go",
+ sunday:'It is Sunday: weekly review time 🗓️',sundayQ:'Give me this week\'s review',first:'Start of the month: monthly summary time 📊',firstQ:'Give me last month\'s summary',ask:'Ask Kinan',
+ cancel:'Cancel',close:'Close',jd:'JD',
+ rShort:'Reserve short by {x}',rOver:'Spending over budget by {x}',rLate:'{n} overdue obligation(s)',rDue:'{n} overdue client due(s)',rTrust:'Trust balance is negative, check it',rNone:'No clear risks right now 👌',rNoFixed:'No fixed expenses recorded, so the reserve is not calculated'
+}};
+const CATS={
+ out:[['fuel','⛽','وقود','Fuel'],['home','🏠','البيت','Home'],['subs','📱','اشتراكات','Subscriptions'],['food','🍔','أكل','Food'],['clothes','👗','لبس','Clothes'],['outings','🎉','طلعات','Outings'],['mom','💐','لماما','For Mom'],['work','💼','شغل','Work']],
+ in:[['fees','⚖️','أتعاب','Fees'],['retainer','📜','أتعاب سنوية','Annual retainer'],['gift','🎁','هدية','Gift'],['other','✨','غير','Other']],
+ trust:[['tin','📥','من موكل','From client'],['tout','📤','دفعت عن موكل','Paid for client']]
+};
+const PERSONAL=['food','clothes','outings'];
+const CATMAP={};for(const g in CATS)for(const c of CATS[g])CATMAP[c[0]]=c;
+
+/* ---------- state ---------- */
+const KEY='kinan.v1';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const DEF=()=>({v:1,setup:false,lang:'ar',startDate:iso(new Date()),startOwn:0,startTrust:0,budget:0,allowance:0,reserveMonths:3,
+ fixed:[],dues:[],bills:[],tx:[],chat:[],autoSpeak:false,model:'claude-opus-5-5',spend:{},
+ goals:[{id:'mom',n:'mom',target:0,saved:0},{id:'office',n:'office',target:0,saved:0}],
+ plans:[{id:'jo',n:'jo',hold:false,steps:[]},{id:'us',n:'us',hold:true,steps:[]}],guide:''});
+let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=DEF()}
+let apiKey='';try{apiKey=localStorage.getItem('kinan.key')||''}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ storage')}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+let tab=location.hash.slice(1)||'home',filter='all';
+if(!['home','log','goals','kinan','guide'].includes(tab))tab='home';
+
+/* ---------- helpers ---------- */
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'-'+m+'-'+y};
+const t=(k,o)=>{let s=(L[S.lang]||L.ar)[k];if(s==null)s=L.en[k]||k;if(o)for(const x in o)s=String(s).replace('{'+x+'}',o[x]);return s};
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g,''));return isFinite(n)?n:0};
+const money=n=>(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+' '+t('jd');
+const nm=x=>{const v=L[S.lang][x];return typeof v==='string'?v:x};
+const catName=c=>{const x=CATMAP[c];return x?(S.lang==='ar'?x[2]:x[3]):c};
+const catEm=c=>(CATMAP[c]||[0,'💸'])[1];
+const today=()=>iso(new Date());
+const ym=d=>d.slice(0,7);
+const $=id=>document.getElementById(id);
+
+function calc(){
+ let own=num(S.startOwn),trust=num(S.startTrust);const m=ym(today());let spentM=0,incM=0,allowUsed=0;
+ for(const x of S.tx){const a=num(x.a);
+  if(x.k==='in')own+=a;else if(x.k==='out')own-=a;else if(x.k==='tin')trust+=a;else if(x.k==='tout')trust-=a;
+  if(ym(x.d)===m){if(x.k==='out'){spentM+=a;if(PERSONAL.includes(x.c))allowUsed+=a}if(x.k==='in')incM+=a}}
+ const mFixed=S.fixed.reduce((s,f)=>s+(f.f==='y'?num(f.a)/12:num(f.a)),0);
+ const rT=mFixed*num(S.reserveMonths||3);const rShort=Math.max(0,rT-own);
+ const allowLeft=num(S.allowance)-allowUsed;
+ return{own,trust,spentM,incM,mFixed,rT,rShort,allowLeft,allowUsed,rPct:rT>0?Math.min(1,Math.max(0,own/rT)):0}
+}
+function upcoming(){
+ const a=[];
+ for(const b of S.bills)if(!b.paid&&!b.hold)a.push({kind:'bill',id:b.id,n:b.n,a:num(b.a),d:b.d,em:catEm(b.c||'subs')});
+ for(const d of S.dues)if(!d.got)a.push({kind:'due',id:d.id,n:d.n,a:num(d.a),d:d.d||'',em:'⚖️',cond:d.cond});
+ return a.sort((x,y)=>(x.d||'9999').localeCompare(y.d||'9999'))
+}
+
+/* ---------- toast / sheet ---------- */
+let tt;function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function openSheet(html,onMount){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sbg').classList.add('on');$('sheet').classList.add('on');onMount&&onMount($('sheet'))}
+function closeSheet(){$('sbg').classList.remove('on');$('sheet').classList.remove('on')}
+$('sbg').onclick=closeSheet;
+
+/* generic form: fields [{k,l,type,v,opts}] */
+function form(title,fields,onSave,extra){
+ const h='<h2 style="margin-top:0">'+esc(title)+'</h2>'+fields.map(f=>{
+  if(f.type==='check')return'<label class="chk"><input type="checkbox" data-k="'+f.k+'"'+(f.v?' checked':'')+'>'+esc(f.l)+'</label>';
+  if(f.type==='select')return'<div class="fld"><label>'+esc(f.l)+'</label><select class="inp" data-k="'+f.k+'">'+f.opts.map(o=>'<option value="'+esc(o[0])+'"'+(o[0]===f.v?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></div>';
+  if(f.type==='area')return'<div class="fld"><label>'+esc(f.l)+'</label><textarea class="inp" rows="5" data-k="'+f.k+'" placeholder="'+esc(f.ph||'')+'">'+esc(f.v||'')+'</textarea></div>';
+  return'<div class="fld"><label>'+esc(f.l)+'</label><input class="inp" data-k="'+f.k+'" type="'+(f.type||'text')+'"'+(f.type==='number'?' inputmode="decimal" step="any"':'')+' value="'+esc(f.v==null?'':f.v)+'" placeholder="'+esc(f.ph||'')+'"></div>'}).join('')+
+  '<button class="btn" id="fSave">'+t('save')+'</button>'+(extra||'')+'<button class="btn2" id="fCancel">'+t('cancel')+'</button>';
+ openSheet(h,s=>{
+  s.querySelector('#fCancel').onclick=closeSheet;
+  s.querySelector('#fSave').onclick=()=>{const o={};s.querySelectorAll('[data-k]').forEach(e=>{o[e.dataset.k]=e.type==='checkbox'?e.checked:e.value});if(onSave(o)!==false){closeSheet();persist();render()}};
+ });
+}
+
+/* ---------- add transaction ---------- */
+let add={g:'out',amt:'',c:'food',note:'',ok300:false};
+function openAdd(){add={g:'out',amt:'',c:'food',note:'',ok300:false};drawAdd()}
+function drawAdd(){
+ const cats=CATS[add.g];if(!cats.find(c=>c[0]===add.c))add.c=cats[0][0];
+ const h='<div class="seg">'+[['out',t('spent')],['in',t('received')],['trust',t('trust')]].map(x=>'<button data-g="'+x[0]+'" class="'+(add.g===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+ '<div class="disp" style="color:'+(add.g==='out'?'var(--out)':add.g==='in'?'var(--in)':'var(--tr)')+'">'+esc(add.amt||'0')+' <small style="font-size:18px">'+t('jd')+'</small></div>'+
+ '<div class="cats">'+cats.map(c=>'<button class="cat'+(add.c===c[0]?' on':'')+'" data-c="'+c[0]+'"><span>'+c[1]+'</span>'+esc(S.lang==='ar'?c[2]:c[3])+'</button>').join('')+'</div>'+
+ '<input class="inp" id="aNote" placeholder="'+t('note')+'" value="'+esc(add.note)+'">'+
+ '<div class="pad">'+['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>'<button data-p="'+k+'">'+k+'</button>').join('')+'</div>'+
+ '<div id="aWarn"></div><button class="btn" id="aSave">'+t('save')+'</button>';
+ openSheet(h,s=>{
+  s.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{add.g=b.dataset.g;add.note=s.querySelector('#aNote').value;drawAdd()});
+  s.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{add.c=b.dataset.c;s.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b))});
+  s.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;
+   if(k==='⌫')add.amt=add.amt.slice(0,-1);else if(k==='.'){if(!add.amt.includes('.'))add.amt=(add.amt||'0')+'.'}else if(add.amt.length<9)add.amt=(add.amt==='0'?'':add.amt)+k;
+   s.querySelector('.disp').firstChild.textContent=(add.amt||'0')+' '});
+  s.querySelector('#aSave').onclick=()=>{
+   add.note=s.querySelector('#aNote').value;const a=num(add.amt);if(a<=0)return;
+   if(add.g==='out'&&a>300&&!add.ok300){
+    s.querySelector('#aWarn').innerHTML='<div class="warn">'+t('over300')+'<button class="btn" id="aAsk">'+t('askFirst')+'</button><button class="btn2" id="aAny">'+t('saveAnyway')+'</button></div>';
+    s.querySelector('#aAsk').onclick=()=>{closeSheet();go('kinan');const q=(S.lang==='ar'?'بدي أصرف '+a+' دينار على '+catName(add.c):'I want to spend '+a+' JD on '+catName(add.c))+(add.note?' ('+add.note+')':'')+(S.lang==='ar'?'. بقدر؟':'. Can I?');setTimeout(()=>sendKinan(q),50)};
+    s.querySelector('#aAny').onclick=()=>{add.ok300=true;s.querySelector('#aSave').click()};return}
+   const k=add.g==='trust'?add.c:add.g;
+   addTx({k,a,c:add.c,n:add.note});closeSheet();
+   const sv=t('saved');toast(sv[Math.floor(Math.random()*sv.length)]+' '+t('newBal')+': '+money(calc().own));
+  };
+ });
+}
+function addTx({k,a,c,n,d},quiet){const x={id:uid(),k,a:Math.round(num(a)*1000)/1000,c:c||'other',n:n||'',d:d||today(),at:Date.now()};S.tx.push(x);persist();if(!quiet)render();return x}
+
+/* ---------- views ---------- */
+function txRow(x,del){
+ const sign=x.k==='in'||x.k==='tin'?'+':'−';const col=x.k==='in'?'var(--in)':x.k==='out'?'var(--out)':'var(--tr)';
+ return'<div class="it"><div class="em">'+catEm(x.c)+'</div><div class="t"><b>'+esc(x.n||catName(x.c))+'</b><span>'+esc(catName(x.c))+' · '+fd(x.d)+'</span></div><div class="amt" style="color:'+col+'">'+sign+esc(money(num(x.a)))+'</div>'+(del?'<button class="pill del" data-del="'+esc(x.id)+'">🗑</button>':'')+'</div>'
+}
+function upRow(u,btn){
+ const late=u.d&&u.d<today();
+ return'<div class="it"><div class="em">'+u.em+'</div><div class="t"><b>'+esc(u.n)+'</b><span>'+(u.d?fd(u.d):esc(u.cond||''))+(late?' · <span style="color:var(--out)">'+t('overdue')+'</span>':'')+'</span></div><div class="amt" style="color:'+(u.kind==='due'?'var(--in)':'var(--out)')+'">'+esc(money(u.a))+'</div>'+(btn?'<button class="pill go" data-'+u.kind+'="'+esc(u.id)+'">'+(u.kind==='due'?t('got'):t('paid'))+'</button>':'')+'</div>'
+}
+function vHome(){
+ const c=calc(),C=2*Math.PI*36,dow=new Date().getDay(),dom=new Date().getDate();
+ let status=c.rT>0?(c.rShort>0?t('short',{x:money(c.rShort)}):t('full',{y:money(Math.max(0,c.allowLeft))})):t('rNoFixed');
+ const bp=S.budget>0?Math.min(100,c.spentM/num(S.budget)*100):0;
+ const up=upcoming().slice(0,4),lt=S.tx.slice().sort((a,b)=>(b.d+b.at).localeCompare(a.d+a.at)).slice(0,4);
+ let promo='';
+ if(dow===0)promo='<div class="card" style="background:var(--card2)">'+t('sunday')+'<button class="btn" data-ask="'+esc(t('sundayQ'))+'">'+t('ask')+'</button></div>';
+ if(dom<=3)promo+='<div class="card" style="background:var(--card2)">'+t('first')+'<button class="btn" data-ask="'+esc(t('firstQ'))+'">'+t('ask')+'</button></div>';
+ return'<div class="bal"><div class="l"><div class="k">'+t('myMoney')+'</div><div class="v">'+esc(money(c.own))+'</div><div class="s">'+esc(status)+(c.rShort>0&&c.rT>0?'<br>'+t('paused'):'')+'</div></div>'+
+ '<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#ffffff33" stroke-width="8"/><circle cx="42" cy="42" r="36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-c.rPct)+'"/></svg><b>'+Math.round(c.rPct*100)+'%<small>'+t('reserve')+'</small></b></div></div>'+promo+
+ '<div class="row2"><div class="card"><div class="lbl">'+t('spentM')+'</div><div class="big" style="color:var(--out)">'+esc(money(c.spentM))+'</div>'+(S.budget>0?'<div class="bar"><i style="width:'+bp+'%;background:'+(bp>=100?'var(--out)':'var(--vi)')+'"></i></div><div class="lbl" style="margin-top:4px">'+t('budget',{x:money(num(S.budget))})+'</div>':'<div class="lbl">'+t('noBudget')+'</div>')+'</div>'+
+ '<div class="card"><div class="lbl">'+t('incomeM')+'</div><div class="big" style="color:var(--in)">'+esc(money(c.incM))+'</div><div class="lbl" style="margin-top:8px;color:var(--tr)">'+esc(t('trustHeld',{x:money(c.trust)}))+'</div></div></div>'+
+ '<h2>'+t('coming')+'<button data-go="log">'+t('seeAll')+'</button></h2><div class="card">'+(up.length?up.map(u=>upRow(u)).join(''):'<div class="empty">'+t('nothing')+'</div>')+'</div>'+
+ '<h2>'+t('latest')+'<button data-go="log">'+t('seeAll')+'</button></h2><div class="card">'+(lt.length?lt.map(x=>txRow(x)).join(''):'<div class="empty">'+t('nothing')+'</div>')+'</div>'
+}
+function vLog(){
+ const F=[['all',t('all')],['exp',t('exp')],['inc',t('inc')],['tr',t('tr')],['dues',t('dues')],['obl',t('obl')]];
+ let h='<div class="chips">'+F.map(f=>'<button class="chip'+(filter===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+ if(filter==='dues'){
+  h+='<button class="btn2" id="addDue">'+t('addDue')+'</button><div class="card" style="margin-top:10px">'+(S.dues.length?S.dues.slice().sort((a,b)=>(a.got-b.got)||(a.d||'9').localeCompare(b.d||'9')).map(d=>d.got?'<div class="it" style="opacity:.55"><div class="em">✅</div><div class="t"><b>'+esc(d.n)+'</b><span>'+t('collected')+' '+fd(d.gotAt)+'</span></div><div class="amt">'+esc(money(num(d.a)))+'</div><button class="pill del" data-ddel="'+esc(d.id)+'">🗑</button></div>':upRow({kind:'due',id:d.id,n:d.n+(d.inPlan?'':' ·'),a:num(d.a),d:d.d,em:'⚖️',cond:d.cond},true)).join(''):'<div class="empty">'+t('nothing')+'</div>')+'</div>';
+  return h}
+ if(filter==='obl'){
+  h+='<button class="btn2" id="addBill">'+t('addBill')+'</button><div class="card" style="margin-top:10px">'+(S.bills.length?S.bills.slice().sort((a,b)=>(a.paid-b.paid)||(a.d||'9').localeCompare(b.d||'9')).map(b=>b.paid?'<div class="it" style="opacity:.55"><div class="em">✅</div><div class="t"><b>'+esc(b.n)+'</b><span>'+t('paid')+' '+fd(b.paidAt)+'</span></div><div class="amt">'+esc(money(num(b.a)))+'</div><button class="pill del" data-bdel="'+esc(b.id)+'">🗑</button></div>':b.hold?'<div class="it" style="opacity:.6"><div class="em">⏸️</div><div class="t"><b>'+esc(b.n)+'</b><span>'+t('onHold')+'</span></div><div class="amt">'+esc(money(num(b.a)))+'</div><button class="pill" data-bedit="'+esc(b.id)+'">'+t('edit')+'</button></div>':upRow({kind:'bill',id:b.id,n:b.n+(b.rec?' 🔁':''),a:num(b.a),d:b.d,em:catEm(b.c||'subs')},true)).join(''):'<div class="empty">'+t('nothing')+'</div>')+'</div>';
+  return h}
+ const ks={all:null,exp:['out'],inc:['in'],tr:['tin','tout']}[filter];
+ const list=S.tx.filter(x=>!ks||ks.includes(x.k)).sort((a,b)=>(b.d+b.at).localeCompare(a.d+a.at));
+ if(!list.length)return h+'<div class="card"><div class="empty">'+t('nothing')+'</div></div>';
+ const days={};for(const x of list)(days[x.d]=days[x.d]||[]).push(x);
+ for(const d in days){const net=days[d].reduce((s,x)=>s+(x.k==='in'?num(x.a):x.k==='out'?-num(x.a):0),0);
+  h+='<div class="day"><span>'+fd(d)+'</span><span class="ltr" style="color:'+(net<0?'var(--out)':'var(--in)')+'">'+(net>0?'+':'')+esc(money(net))+'</span></div><div class="card" style="padding:4px 14px">'+days[d].map(x=>txRow(x,true)).join('')+'</div>'}
+ return h
+}
+function gBar(name,cur,target,col,id){
+ const p=target>0?Math.min(100,cur/target*100):0;
+ return'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-weight:500">'+esc(name)+'</b><span class="lbl ltr">'+Math.round(p)+'%</span></div><div class="bar" style="height:12px"><i style="width:'+p+'%;background:'+col+'"></i></div><div class="lbl" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px"><span class="ltr">'+esc(money(cur))+' / '+esc(target>0?money(target):'—')+'</span>'+(id?'<span><button class="pill" data-gadd="'+esc(id)+'">'+t('addMoney')+'</button> <button class="pill" data-gedit="'+esc(id)+'">'+t('edit')+'</button></span>':'')+'</div></div>'
+}
+function vGoals(){
+ const c=calc();let h='<h2 style="margin-top:4px">'+t('goalsT')+'<button id="addGoal">'+t('addGoal')+'</button></h2>';
+ h+=gBar(t('r3'),Math.max(0,c.own),c.mFixed*num(S.reserveMonths||3),'var(--in)');
+ h+=gBar(t('r6'),Math.max(0,c.own),c.mFixed*6,'var(--in)');
+ h+=gBar(t('k100'),Math.max(0,c.own),100000,'var(--tr)');
+ for(const g of S.goals)h+=gBar(nm(g.n),num(g.saved),num(g.target),'var(--vi)',g.id);
+ h+='<h2>'+t('plans')+'</h2>';
+ for(const p of S.plans){const tot=p.steps.reduce((s,x)=>s+num(x.cost),0),dn=p.steps.filter(x=>x.done).length;
+  h+='<div class="card"'+(p.hold?' style="opacity:.7"':'')+'><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-weight:500">'+esc(nm(p.n))+(p.hold?' ⏸️':'')+'</b><span class="lbl ltr">'+dn+'/'+p.steps.length+'</span></div>'+
+  (p.steps.length?p.steps.map((s,i)=>'<div class="step'+(s.done?' done':'')+'"><input type="checkbox" data-pstep="'+esc(p.id)+'|'+i+'"'+(s.done?' checked':'')+'><span class="x">'+esc(s.t)+'</span><span class="amt lbl">'+(num(s.cost)?esc(money(num(s.cost))):'')+'</span><button class="pill del" data-psdel="'+esc(p.id)+'|'+i+'">✕</button></div>').join(''):'<div class="empty">'+t('nothing')+'</div>')+
+  '<div class="lbl" style="display:flex;justify-content:space-between;margin-top:8px"><span>'+t('stepsCost')+': <span class="ltr">'+esc(money(tot))+'</span></span><span><button class="pill" data-padd="'+esc(p.id)+'">'+t('addStep')+'</button> <button class="pill" data-phold="'+esc(p.id)+'">'+(p.hold?'▶️':'⏸️')+'</button></span></div></div>'}
+ return h
+}
+function vGuide(){
+ const c=calc(),up=upcoming(),risks=[];
+ if(!S.fixed.length)risks.push(t('rNoFixed'));else if(c.rShort>0)risks.push(t('rShort',{x:money(c.rShort)}));
+ if(S.budget>0&&c.spentM>S.budget)risks.push(t('rOver',{x:money(c.spentM-S.budget)}));
+ const lb=S.bills.filter(b=>!b.paid&&!b.hold&&b.d&&b.d<today()).length;if(lb)risks.push(t('rLate',{n:lb}));
+ const ld=S.dues.filter(d=>!d.got&&d.d&&d.d<today()).length;if(ld)risks.push(t('rDue',{n:ld}));
+ if(c.trust<0)risks.push(t('rTrust'));
+ let h='<h2 style="margin-top:4px">'+t('standing')+'</h2><div class="card">'+
+ [[t('myMoney'),money(c.own)],[t('tr'),money(c.trust)],[t('reserve'),money(Math.max(0,Math.min(c.own,c.rT)))+' / '+money(c.rT)],[t('spentM'),money(c.spentM)],[t('incomeM'),money(c.incM)],[t('fixed')+' ('+t('monthly')+')',money(c.mFixed)]].map(r=>'<div class="rule" style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(r[0])+'</span><b class="ltr" style="font-weight:500">'+esc(r[1])+'</b></div>').join('')+'</div>'+
+ '<h2>'+t('rules')+'</h2><div class="card">'+t('ruleList').map(r=>'<div class="rule">• '+esc(r)+'</div>').join('')+'</div>'+
+ '<h2>'+t('fixed')+'<button id="addFixed">'+t('addFixed')+'</button></h2><div class="card">'+(S.fixed.length?S.fixed.map(f=>'<div class="it"><div class="em">'+(f.f==='y'?'📅':'🔁')+'</div><div class="t"><b>'+esc(f.n)+'</b><span>'+(f.f==='y'?t('yearly')+(f.m?' · '+esc(f.m):''):t('monthly'))+(f.day?' · '+t('dayOf')+' '+esc(f.day):'')+'</span></div><div class="amt">'+esc(money(num(f.a)))+'</div><button class="pill" data-fedit="'+esc(f.id)+'">'+t('edit')+'</button></div>').join(''):'<div class="empty">'+t('nothing')+'</div>')+'</div>'+
+ '<h2>'+t('dated')+'</h2><div class="card">'+(up.length?up.map(u=>upRow(u)).join(''):'<div class="empty">'+t('nothing')+'</div>')+'</div>'+
+ '<h2>'+t('risks')+'</h2><div class="card">'+(risks.length?risks.map(r=>'<div class="rule">⚠️ '+esc(r)+'</div>').join(''):'<div class="rule">'+t('rNone')+'</div>')+'</div>'+
+ '<h2>'+t('tax')+'</h2><div class="card"><textarea class="inp" id="guideTxt" rows="7" placeholder="'+esc(t('taxPh'))+'">'+esc(S.guide)+'</textarea><button class="btn2" id="guideSave">'+t('save')+'</button></div>'+
+ '<p class="note">'+t('disclaimer')+'</p>';
+ return h
+}
+function vKinan(){
+ const msgs=S.chat.length?S.chat:[{r:'k',t:t('kHi')}];
+ return'<div class="chat" id="chat">'+msgs.map((m,i)=>'<div class="msg '+(m.r==='u'?'u':'k')+'">'+esc(m.t)+(m.r!=='u'&&canSpeak()?'<button class="sp" data-speak="'+i+'">'+t('speak')+'</button>':'')+'</div>').join('')+'</div>'+
+ (S.chat.length<2?'<div class="chips" style="flex-wrap:wrap">'+t('sug').map(s=>'<button class="chip" data-sug="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>':'')+
+ '<div class="hint">'+(SR?'':t('micHint'))+'</div><div style="height:70px"></div>'
+}
+
+/* ---------- render ---------- */
+function render(){
+ document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+ const h=new Date().getHours();$('greet').textContent=h<12?t('morning'):h<17?t('afternoon'):t('evening');
+ $('today').textContent=fd(today());$('langBtn').textContent=S.lang==='ar'?'EN':'ع';
+ $('nav').innerHTML=[['home','🏠'],['log','📒'],['goals','🎯'],['kinan','💜'],['guide','📖']].map(x=>'<button data-tab="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'"><span>'+x[1]+'</span>'+t(x[0])+'</button>').join('');
+ const V={home:vHome,log:vLog,goals:vGoals,kinan:vKinan,guide:vGuide}[tab];
+ $('view').innerHTML=V();
+ let cp=document.querySelector('.compose');
+ if(tab==='kinan'){if(!cp){cp=document.createElement('div');cp.className='compose';cp.innerHTML='<textarea class="inp" id="kIn" rows="1"></textarea>'+(SR?'<button class="mic" id="kMic" aria-label="mic">🎙️</button>':'')+'<button class="send" id="kSend" aria-label="send">➤</button>';document.body.appendChild(cp);bindCompose()}
+  $('kIn').placeholder=t('type');$('fab').style.display='none';const ch=$('chat');ch&&setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),0)}
+ else{cp&&cp.remove();$('fab').style.display=''}
+}
+function go(x){tab=x;try{history.replaceState(null,'','#'+x)}catch(e){}render();window.scrollTo(0,0)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,input[type=checkbox]');if(!b)return;const d=b.dataset;
+ if(d.tab)return go(d.tab);
+ if(d.go)return go(d.go);
+ if(d.f){filter=d.f;return render()}
+ if(d.ask){go('kinan');return sendKinan(d.ask)}
+ if(d.sug)return sendKinan(d.sug);
+ if(d.speak)return speak(S.chat[+d.speak]?.t||t('kHi'));
+ if(d.del){if(b.dataset.sure){S.tx=S.tx.filter(x=>x.id!==d.del);persist();render()}else{b.dataset.sure=1;b.textContent=t('sure')}return}
+ if(d.due){const du=S.dues.find(x=>x.id===d.due);return form(t('got')+': '+du.n,[{k:'a',l:t('amount'),type:'number',v:du.a}],o=>{du.got=true;du.gotAt=today();addTx({k:'in',a:num(o.a),c:'fees',n:du.n})})}
+ if(d.ddel){if(b.dataset.sure){S.dues=S.dues.filter(x=>x.id!==d.ddel);persist();render()}else{b.dataset.sure=1;b.textContent=t('sure')}return}
+ if(d.bill){const bl=S.bills.find(x=>x.id===d.bill);bl.paid=true;bl.paidAt=today();addTx({k:'out',a:num(bl.a),c:bl.c||'subs',n:bl.n});
+  if(bl.rec){const nd=new Date((bl.d||today())+'T12:00:00');nd.setMonth(nd.getMonth()+1);S.bills.push({id:uid(),n:bl.n,a:bl.a,d:iso(nd),c:bl.c,rec:true,hold:false,paid:false})}
+  persist();render();return toast('✅ '+t('paid')+' — '+t('newBal')+': '+money(calc().own))}
+ if(d.bdel){if(b.dataset.sure){S.bills=S.bills.filter(x=>x.id!==d.bdel);persist();closeSheet();render()}else{b.dataset.sure=1;b.textContent=t('sure')}return}
+ if(d.bedit)return billForm(S.bills.find(x=>x.id===d.bedit));
+ if(d.gadd){const g=S.goals.find(x=>x.id===d.gadd);return form(nm(g.n),[{k:'a',l:t('amount'),type:'number'}],o=>{g.saved=num(g.saved)+num(o.a)})}
+ if(d.gedit){const g=S.goals.find(x=>x.id===d.gedit);return form(nm(g.n),[{k:'n',l:t('name'),v:nm(g.n)},{k:'target',l:t('target'),type:'number',v:g.target||''},{k:'saved',l:t('savedAmt'),type:'number',v:g.saved||''}],o=>{g.n=o.n||g.n;g.target=num(o.target);g.saved=num(o.saved)},'<button class="btn2" id="gDel" style="color:var(--out)">'+t('del')+'</button>')}
+ if(b.id==='gDel'){const n=$('sheet').querySelector('[data-k=n]').value;S.goals=S.goals.filter(g=>nm(g.n)!==n);persist();closeSheet();return render()}
+ if(d.pstep){const[p,i]=d.pstep.split('|');const pl=S.plans.find(x=>x.id===p);pl.steps[i].done=b.checked;persist();return render()}
+ if(d.psdel){const[p,i]=d.psdel.split('|');const pl=S.plans.find(x=>x.id===p);pl.steps.splice(+i,1);persist();return render()}
+ if(d.padd){const pl=S.plans.find(x=>x.id===d.padd);return form(nm(pl.n),[{k:'t',l:t('name')},{k:'cost',l:t('amount'),type:'number'}],o=>{if(!o.t)return false;pl.steps.push({t:o.t,cost:num(o.cost),done:false})})}
+ if(d.phold){const pl=S.plans.find(x=>x.id===d.phold);pl.hold=!pl.hold;persist();return render()}
+ if(d.fedit)return fixedForm(S.fixed.find(x=>x.id===d.fedit));
+ switch(b.id){
+  case'addDue':return form(t('addDue'),[{k:'n',l:t('name')},{k:'a',l:t('amount'),type:'number'},{k:'d',l:t('date'),type:'date'},{k:'cond',l:t('cond')},{k:'inPlan',l:t('inPlan'),type:'check',v:true}],o=>{if(!o.n)return false;S.dues.push({id:uid(),n:o.n,a:num(o.a),d:o.d,cond:o.cond,inPlan:o.inPlan,got:false})});
+  case'addBill':return billForm();
+  case'addGoal':return form(t('addGoal'),[{k:'n',l:t('name')},{k:'target',l:t('target'),type:'number'}],o=>{if(!o.n)return false;S.goals.push({id:uid(),n:o.n,target:num(o.target),saved:0})});
+  case'addFixed':return fixedForm();
+  case'guideSave':S.guide=$('guideTxt').value;persist();return toast('✅');
+  case'fDel':{const id=b.dataset.id;S.fixed=S.fixed.filter(x=>x.id!==id);S.bills=S.bills.filter(x=>x.id!==id);persist();closeSheet();return render()}
+ }
+});
+function billForm(bl){
+ const cats=CATS.out.map(c=>[c[0],c[1]+' '+(S.lang==='ar'?c[2]:c[3])]);
+ form(bl?bl.n:t('addBill'),[{k:'n',l:t('name'),v:bl?.n},{k:'a',l:t('amount'),type:'number',v:bl?.a},{k:'d',l:t('date'),type:'date',v:bl?.d},{k:'c',l:t('category'),type:'select',opts:cats,v:bl?.c||'subs'},{k:'rec',l:t('recurring'),type:'check',v:bl?.rec},{k:'hold',l:t('hold'),type:'check',v:bl?.hold}],
+  o=>{if(!o.n)return false;const x=bl||{id:uid(),paid:false};Object.assign(x,{n:o.n,a:num(o.a),d:o.d,c:o.c,rec:o.rec,hold:o.hold});if(!bl)S.bills.push(x)},
+  bl?'<button class="btn2" data-bdel="'+esc(bl.id)+'" style="color:var(--out)">'+t('del')+'</button>':'')
+}
+function fixedForm(f){
+ form(f?f.n:t('addFixed'),[{k:'n',l:t('name'),v:f?.n},{k:'a',l:t('amount'),type:'number',v:f?.a},{k:'f',l:t('freq'),type:'select',opts:[['m',t('monthly')],['y',t('yearly')]],v:f?.f||'m'},{k:'day',l:t('dayOf'),type:'number',v:f?.day},{k:'m',l:t('month'),type:'number',v:f?.m}],
+  o=>{if(!o.n)return false;const x=f||{id:uid()};Object.assign(x,{n:o.n,a:num(o.a),f:o.f,day:o.day,m:o.m});if(!f)S.fixed.push(x)},
+  f?'<button class="btn2" id="fDel" data-id="'+esc(f.id)+'" style="color:var(--out)">'+t('del')+'</button>':'')
+}
+$('fab').onclick=openAdd;
+$('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';persist();render()};
+$('setBtn').onclick=openSettings;
+
+/* ---------- settings / backup ---------- */
+function openSettings(){
+ const m=ym(today()),sp=(S.spend[m]||0);
+ form(t('settings'),[
+  {k:'key',l:t('apiKey'),type:'password',v:apiKey,ph:t('keyPh')},
+  {k:'model',l:t('model'),type:'select',opts:[['claude-opus-5-5',t('mSmart')],['claude-haiku-5-5',t('mCheap')]],v:S.model},
+  {k:'autoSpeak',l:t('autoSpeak'),type:'check',v:S.autoSpeak},
+  {k:'budget',l:t('budgetM'),type:'number',v:S.budget||''},
+  {k:'allowance',l:t('allowanceM'),type:'number',v:S.allowance||''},
+  {k:'reserveMonths',l:t('reserveM'),type:'number',v:S.reserveMonths},
+  {k:'startDate',l:t('startDate'),type:'date',v:S.startDate},
+  {k:'startOwn',l:t('startOwn'),type:'number',v:S.startOwn},
+  {k:'startTrust',l:t('startTrust'),type:'number',v:S.startTrust}],
+  o=>{apiKey=o.key.trim();try{localStorage.setItem('kinan.key',apiKey)}catch(e){}
+   Object.assign(S,{model:o.model,autoSpeak:o.autoSpeak,budget:num(o.budget),allowance:num(o.allowance),reserveMonths:num(o.reserveMonths)||3,startDate:o.startDate,startOwn:num(o.startOwn),startTrust:num(o.startTrust)});
+   if(apiKey)toast(t('keySaved'))},
+  '<p class="lbl" style="text-align:center;margin:14px 0 4px">'+t('spendM')+': <span class="ltr">$'+sp.toFixed(3)+'</span></p>'+
+  '<h2>'+t('backup')+'</h2><button class="btn2" id="bCopy">📋 '+t('copyB')+'</button><button class="btn2" id="bShare">💾 '+t('shareB')+'</button><textarea class="inp" id="bIn" rows="3" style="margin-top:8px" placeholder="'+t('restorePh')+'"></textarea><button class="btn2" id="bRestore">♻️ '+t('restore')+'</button>');
+ const s=$('sheet');
+ s.querySelector('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(backupText());toast(t('copied'))}catch(e){s.querySelector('#bIn').value=backupText();s.querySelector('#bIn').select()}};
+ s.querySelector('#bShare').onclick=async()=>{const f=new File([backupText()],'kinan-backup-'+today()+'.json',{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
+ s.querySelector('#bRestore').onclick=()=>{try{const o=JSON.parse(s.querySelector('#bIn').value);if(!o||!Array.isArray(o.tx))throw 0;S=Object.assign(DEF(),o);persist();closeSheet();render();toast(t('restored'))}catch(e){toast(t('badBackup'))}};
+}
+function backupText(){return JSON.stringify(Object.assign({app:'Kinan Finance',exported:today()},S))}
+
+function setup(){
+ openSheet('<h2 style="margin-top:0">'+t('setupT')+'</h2><p class="lbl">'+t('setupS')+'</p>'+
+  [['startOwn',t('startOwn')],['startTrust',t('startTrust')],['budget',t('budgetM')],['allowance',t('allowanceM')]].map(f=>'<div class="fld"><label>'+f[1]+'</label><input class="inp" type="number" inputmode="decimal" id="su_'+f[0]+'"></div>').join('')+
+  '<div class="fld"><label>'+t('apiKey')+'</label><input class="inp" type="password" id="su_key" placeholder="sk-ant-..."></div><button class="btn" id="suGo">'+t('start')+'</button>',s=>{
+  s.querySelector('#suGo').onclick=()=>{for(const k of['startOwn','startTrust','budget','allowance'])S[k]=num(s.querySelector('#su_'+k).value);
+   const k=s.querySelector('#su_key').value.trim();if(k){apiKey=k;try{localStorage.setItem('kinan.key',k)}catch(e){}}
+   S.setup=true;S.startDate=today();persist();closeSheet();render();toast('🎉')}});
+ $('sbg').onclick=null;
+}
+
+/* ---------- voice ---------- */
+const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;const SR=!!SRc;
+let rec=null;
+function canSpeak(){return'speechSynthesis'in window}
+function speak(text){if(!canSpeak())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,''));
+ const ar=/[؀-ۿ]/.test(text);u.lang=ar?'ar-SA':'en-US';const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(ar?'ar':'en'));if(v)u.voice=v;u.rate=1;speechSynthesis.speak(u)}catch(e){}}
+function bindCompose(){
+ const i=$('kIn');i.oninput=()=>{i.style.height='auto';i.style.height=Math.min(120,i.scrollHeight)+'px'};
+ $('kSend').onclick=()=>{const v=i.value.trim();if(v){i.value='';i.style.height='auto';sendKinan(v)}};
+ i.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi/.test(navigator.userAgent)){e.preventDefault();$('kSend').click()}};
+ const m=$('kMic');if(m)m.onclick=()=>{
+  if(rec){rec.stop();return}
+  try{rec=new SRc();rec.lang=S.lang==='ar'?'ar-JO':'en-US';rec.interimResults=true;rec.continuous=false;
+   const base=i.value;rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;i.value=(base?base+' ':'')+s};
+   rec.onend=()=>{rec=null;m.classList.remove('live');const v=i.value.trim();if(v){i.value='';sendKinan(v)}};
+   rec.onerror=()=>{rec=null;m.classList.remove('live');toast(t('micHint'))};
+   rec.start();m.classList.add('live')}catch(e){rec=null;toast(t('micHint'))}};
+}
+
+/* ---------- Kinan (Claude API) ---------- */
+const PRICE={'claude-opus-5-5':[4,20],'claude-haiku-5-5':[0.1,0.5]};
+const TOOLS=[
+ {name:'add_transaction',description:'Record a transaction the user reports (spent, received, client trust in/out). Only call when she clearly reports one. Returns the new own balance.',
+  input_schema:{type:'object',additionalProperties:false,properties:{kind:{type:'string',enum:['out','in','tin','tout'],description:'out=spent, in=received income, tin=client trust money received, tout=paid on client behalf'},amount:{type:'number'},category:{type:'string',enum:Object.keys(CATMAP)},note:{type:'string'}},required:['kind','amount','category','note']}},
+ {name:'get_status',description:'Current numbers: balance, trust, reserve, budget, allowance, upcoming bills and dues, this month spending by category.',input_schema:{type:'object',additionalProperties:false,properties:{},required:[]}}
+];
+function status(){
+ const c=calc(),m=ym(today()),byCat={};for(const x of S.tx)if(x.k==='out'&&ym(x.d)===m)byCat[x.c]=(byCat[x.c]||0)+num(x.a);
+ const wk=new Date();wk.setDate(wk.getDate()-6);const w=iso(wk);let spentWeek=0;for(const x of S.tx)if(x.k==='out'&&x.d>=w)spentWeek+=num(x.a);
+ return{today:today(),own_balance:c.own,client_trust_held_not_hers:c.trust,monthly_fixed_expenses:c.mFixed,reserve_target:c.rT,reserve_short_by:c.rShort,allowance_paused:c.rT>0&&c.rShort>0,
+  monthly_allowance:num(S.allowance),allowance_used_this_month:c.allowUsed,monthly_budget:num(S.budget),spent_this_month:c.spentM,spent_last_7_days:spentWeek,income_this_month:c.incM,spent_by_category_this_month:byCat,
+  fixed_expenses:S.fixed.map(f=>({name:f.n,amount:num(f.a),freq:f.f==='y'?'yearly':'monthly',due_day:f.day||null})),
+  upcoming:upcoming().slice(0,12).map(u=>({type:u.kind,name:u.n,amount:u.a,date:u.d||null,condition:u.cond||null})),
+  goals:S.goals.map(g=>({name:nm(g.n),target:num(g.target),saved:num(g.saved)})),
+  last_transactions:S.tx.slice(-10).map(x=>({kind:x.k,amount:num(x.a),category:x.c,note:x.n,date:x.d}))}
+}
+function sysPrompt(){
+ return`You are Kinan (كنان), the in-app finance advisor of "Kinan Finance" for Vivian, a solo lawyer in Amman, Jordan. Currency: Jordanian dinar (JD / د.أ). Basil (باسل) is your tax colleague; tax questions are "Basil's" area but you answer them using the same rules.
+Style: 2 to 5 short lines. Frank, no flattery, light humour. Reply in the language she writes in. Arabic = Jordanian dialect, no diacritics. Write months in English or as numbers, never Levantine month names. Use Western digits.
+Hard rules:
+- Never invent a number. Use only numbers from get_status or the tool results. If a number is missing, say so.
+- Client trust money is never hers; never count it in her balance.
+- Reserve = ${num(S.reserveMonths||3)} months of fixed expenses. While the reserve is short, the personal allowance is paused; say so when relevant.
+- Any purchase over 300 JD: weigh it against the reserve, upcoming bills and budget, then give a clear view. The final decision is hers.
+- Tax: answer ONLY from the TAX NOTES below and quote the article number. If the notes do not cover it, reply exactly in her language: "مش متأكد، اسألي المحاسب" / "Not sure, ask the accountant".
+- No specific investment or loan advice.
+- If she reports money spent/received (e.g. "صرفت 15 أكل", "spent 15 food", "قبضت 500 أتعاب"), call add_transaction, then reply with the new balance from the tool result.
+- Before answering about her money, call get_status.
+TAX NOTES (her guide):
+${S.guide?S.guide.slice(0,12000):'(empty: no tax notes yet)'}`
+}
+let busy=false;
+async function sendKinan(text){
+ if(busy)return;if(tab!=='kinan')go('kinan');
+ S.chat.push({r:'u',t:text});persist();render();
+ const ch=$('chat');const bub=document.createElement('div');bub.className='msg k';bub.textContent=t('thinking');ch.appendChild(bub);window.scrollTo(0,document.body.scrollHeight);
+ if(!apiKey){bub.textContent=t('noKey');return}
+ busy=true;
+ const hist=S.chat.slice(-16).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));while(hist.length&&hist[0].role!=='user')hist.shift();
+ const msgs=[];for(const m of hist){if(msgs.length&&msgs[msgs.length-1].role===m.role)msgs[msgs.length-1].content+='\n'+m.content;else msgs.push({...m})}
+ let reply='',loops=0;
+ try{
+  while(loops++<6){
+   const body={model:S.model,max_tokens:16000,system:sysPrompt(),tools:TOOLS,messages:msgs,output_config:{effort:'low'}};
+   const hd={'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};
+   if(S.model==='claude-opus-5-5'){body.fallbacks='default';hd['anthropic-beta']='server-side-fallback-2026-07-01'}
+   let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:hd,body:JSON.stringify(body)})}catch(e){throw{msg:t('netErr')}}
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok){const em=(j.error&&j.error.message||'')+'';
+    if(r.status===401||r.status===403&&/key/i.test(em))throw{msg:t('keyBad')};
+    if(/credit|balance|billing/i.test(em)||r.status===402)throw{msg:t('noCredit')};
+    throw{msg:t('netErr')+(em?' ('+em.slice(0,120)+')':'')}}
+   const u=j.usage||{},p=PRICE[S.model]||[4,20],m=ym(today());
+   S.spend[m]=(S.spend[m]||0)+((u.input_tokens||0)+(u.cache_creation_input_tokens||0))*p[0]/1e6+(u.cache_read_input_tokens||0)*p[0]*0.1/1e6+(u.output_tokens||0)*p[1]/1e6;
+   const txt=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim();
+   if(txt)bub.textContent=reply=txt;
+   if(j.stop_reason==='refusal'){reply=reply||(S.lang==='ar'?'ما بقدر أجاوب على هاد.':'I can\'t help with that one.');break}
+   if(j.stop_reason!=='tool_use')break;
+   msgs.push({role:'assistant',content:j.content});
+   const results=[];
+   for(const b of j.content){if(b.type!=='tool_use')continue;let out;
+    try{if(b.name==='add_transaction'){const i=b.input||{};const a=num(i.amount);if(!(a>0))throw new Error('bad amount');
+      const x=addTx({k:i.kind,a,c:CATMAP[i.category]?i.category:'other',n:i.note||''},true);out={saved:true,id:x.id,new_own_balance:calc().own,client_trust_held:calc().trust}}
+     else out=status();results.push({type:'tool_result',tool_use_id:b.id,content:JSON.stringify(out)})}
+    catch(e){results.push({type:'tool_result',tool_use_id:b.id,content:String(e.message||e),is_error:true})}}
+   msgs.push({role:'user',content:results});
+  }
+  if(!reply)reply='…';
+  S.chat.push({r:'k',t:reply});if(S.chat.length>80)S.chat=S.chat.slice(-80);persist();render();
+  if(S.autoSpeak)speak(reply);
+ }catch(e){bub.textContent='⚠️ '+(e.msg||t('netErr'))}
+ finally{busy=false;persist()}
+}
+
+/* ---------- boot ---------- */
+render();
+if(!S.setup)setup();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
