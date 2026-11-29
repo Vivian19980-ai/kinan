@@ -20,9 +20,10 @@
    PICTURE: the gradient balance card with the reserve ring
    COLOUR and TYPE: night purple, coral gradient, mint/rose/gold/violet; Readex Pro
    LAYOUT: phone app — header, scroll view, bottom tabs, floating + */
+@font-face{font-family:KNum;src:local("Helvetica Neue"),local("HelveticaNeue"),local("Arial"),local("Roboto");unicode-range:U+0030-0039,U+002E,U+002C,U+0025,U+002B,U+2212}
 :root{color-scheme:dark;--bg:#120b18;--card:#1d1326;--card2:#261a31;--line:#33243f;--ink:#f6eefa;--mute:#a996b5;--in:#7ee8b5;--out:#ff7a93;--tr:#ffd166;--vi:#9b7bff;--grad:linear-gradient(135deg,#7b3fe4 0%,#d9479b 55%,#ff8a6b 100%);--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 KNum,"Readex Pro",system-ui,sans-serif;overflow-x:clip}
 body{padding-top:var(--st);min-height:100vh;-webkit-user-select:none;user-select:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -32,20 +33,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 main{padding:6px 16px calc(110px + var(--sb))}
 .card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px}
 .bal{background:var(--grad);border-radius:28px;padding:20px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 40px #d9479b40;margin-bottom:12px;animation:pop .5s ease}
-.bal .l{flex:1}.bal .k{font-size:13px;opacity:.9}.bal .v{font-size:clamp(30px,9vw,40px);font-weight:700;line-height:1.1;direction:ltr;text-align:start}
+.bal .l{flex:1}.bal .k{font-size:13px;opacity:.9}.bal .v{font-size:clamp(30px,9vw,40px);font-weight:700;line-height:1.1}
 .bal .s{font-size:13px;margin-top:8px;background:#0000002e;border-radius:12px;padding:6px 10px;display:inline-block}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .row2 .card{margin:0}
-.lbl{font-size:13px;color:var(--mute)}.big{font-size:22px;font-weight:600;direction:ltr;text-align:start}
+.lbl{font-size:13px;color:var(--mute)}.big{font-size:22px;font-weight:600}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px}
 h2{font-size:16px;margin:18px 4px 8px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
 h2 button{font-size:13px;color:var(--vi);font-weight:500}
 .it{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
 .em{width:40px;height:40px;border-radius:13px;background:var(--card2);display:grid;place-items:center;font-size:19px;flex:none}
 .it .t{flex:1}.it .t b{font-weight:500;display:block;font-size:15px}.it .t span{font-size:12px;color:var(--mute)}
-.amt{font-weight:600;direction:ltr;white-space:nowrap}
+.amt{font-weight:600;white-space:nowrap;unicode-bidi:isolate}
 .pill{font-size:12px;padding:6px 12px;border-radius:20px;background:var(--card2);font-weight:500;white-space:nowrap}
 .pill.go{background:var(--in);color:#0b2a1b}.pill.del{color:var(--out)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -62,22 +63,22 @@ nav button span{font-size:21px;filter:grayscale(1);opacity:.7}nav button.on{colo
 .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:16px;padding:4px;gap:4px}
 .seg button{padding:10px 4px;border-radius:12px;font-size:14px}.seg button.on{background:var(--card2);font-weight:600}
-.disp{font-size:44px;font-weight:700;text-align:center;margin:12px 0 4px;direction:ltr}
+.disp{font-size:44px;font-weight:700;text-align:center;margin:12px 0 4px}
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
 .cat{background:var(--bg);border-radius:16px;padding:9px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid transparent}
 .cat span{font-size:22px}.cat.on{border-color:var(--vi);background:var(--card2)}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;margin-top:8px}
 .pad button{background:var(--bg);border-radius:16px;font-size:24px;padding:12px 0;font-weight:500}
 .pad button:active{background:var(--card2)}
-.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px "Readex Pro",sans-serif;color:var(--ink);outline:none}
+.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px KNum,"Readex Pro",sans-serif;color:var(--ink);outline:none}
 .inp:focus{border-color:var(--vi)}
 .btn{width:100%;background:var(--grad);color:#fff;border-radius:16px;padding:15px;font-size:17px;font-weight:600;margin-top:12px}
 .btn2{width:100%;background:var(--card2);border-radius:16px;padding:13px;font-size:15px;margin-top:8px}
 .warn{background:#ffd16622;border:1px solid var(--tr);border-radius:16px;padding:12px;margin-top:10px;font-size:14px}
 .fld{margin:10px 0}.fld label{display:block;font-size:13px;color:var(--mute);margin-bottom:5px}
 .chk{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px}.chk input{width:22px;height:22px;accent-color:var(--vi)}
-.toast{position:fixed;top:calc(14px + var(--st));inset-inline:16px;background:var(--card2);border:1px solid var(--vi);border-radius:18px;padding:14px 16px;z-index:40;font-size:15px;transform:translateY(-160%);transition:transform .3s ease;text-align:center}
-.toast.on{transform:none}
+.toast{position:fixed;top:calc(14px + var(--st));inset-inline:16px;background:var(--card2);border:1px solid var(--vi);border-radius:18px;padding:14px 16px;z-index:40;font-size:15px;transform:translateY(calc(-100% - 40px - var(--st)));visibility:hidden;transition:transform .3s ease,visibility .3s;text-align:center}
+.toast.on{transform:none;visibility:visible}
 .chat{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
 .msg{max-width:86%;padding:11px 14px;border-radius:20px;font-size:15px;white-space:pre-wrap;word-wrap:break-word;-webkit-user-select:text;user-select:text}
 .msg.u{align-self:flex-end;background:var(--vi);color:#fff;border-end-end-radius:6px}
@@ -196,7 +197,7 @@ if(!['home','log','goals','kinan','guide'].includes(tab))tab='home';
 
 /* ---------- helpers ---------- */
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'-'+m+'-'+y};
+const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-');return'\u2066'+d+'-'+m+'-'+y+'\u2069'};
 const t=(k,o)=>{let s=(L[S.lang]||L.ar)[k];if(s==null)s=L.en[k]||k;if(o)for(const x in o)s=String(s).replace('{'+x+'}',o[x]);return s};
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g,''));return isFinite(n)?n:0};
@@ -314,7 +315,7 @@ function vLog(){
  if(!list.length)return h+'<div class="card"><div class="empty">'+t('nothing')+'</div></div>';
  const days={};for(const x of list)(days[x.d]=days[x.d]||[]).push(x);
  for(const d in days){const net=days[d].reduce((s,x)=>s+(x.k==='in'?num(x.a):x.k==='out'?-num(x.a):0),0);
-  h+='<div class="day"><span>'+fd(d)+'</span><span class="ltr" style="color:'+(net<0?'var(--out)':'var(--in)')+'">'+(net>0?'+':'')+esc(money(net))+'</span></div><div class="card" style="padding:4px 14px">'+days[d].map(x=>txRow(x,true)).join('')+'</div>'}
+  h+='<div class="day"><span>'+fd(d)+'</span><span style="color:'+(net<0?'var(--out)':'var(--in)')+'">'+(net>0?'+':'')+esc(money(net))+'</span></div><div class="card" style="padding:4px 14px">'+days[d].map(x=>txRow(x,true)).join('')+'</div>'}
  return h
 }
 function gBar(name,cur,target,col,id){
@@ -361,7 +362,7 @@ function vKinan(){
 /* ---------- render ---------- */
 function render(){
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
- const h=new Date().getHours();$('greet').textContent=h<12?t('morning'):h<17?t('afternoon'):t('evening');
+ const h=new Date().getHours();$('greet').textContent=h>=5&&h<12?t('morning'):h>=12&&h<17?t('afternoon'):t('evening');
  $('today').textContent=fd(today());$('langBtn').textContent=S.lang==='ar'?'EN':'ع';
  $('nav').innerHTML=[['home','🏠'],['log','📒'],['goals','🎯'],['kinan','💜'],['guide','📖']].map(x=>'<button data-tab="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'"><span>'+x[1]+'</span>'+t(x[0])+'</button>').join('');
  const V={home:vHome,log:vLog,goals:vGoals,kinan:vKinan,guide:vGuide}[tab];
