@@ -321,7 +321,7 @@ function vLog(){
 }
 function gBar(name,cur,target,col,id){
  const p=target>0?Math.min(100,cur/target*100):0;
- return'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-weight:500">'+esc(name)+'</b><span class="lbl ltr">'+Math.round(p)+'%</span></div><div class="bar" style="height:12px"><i style="width:'+p+'%;background:'+col+'"></i></div><div class="lbl" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px"><span class="ltr">'+esc(money(cur))+' / '+esc(target>0?money(target):'—')+'</span>'+(id?'<span><button class="pill" data-gadd="'+esc(id)+'">'+t('addMoney')+'</button> <button class="pill" data-gedit="'+esc(id)+'">'+t('edit')+'</button></span>':'')+'</div></div>'
+ return'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-weight:500">'+esc(name)+'</b><span class="lbl ltr">'+Math.round(p)+'%</span></div><div class="bar" style="height:12px"><i style="width:'+p+'%;background:'+col+'"></i></div><div class="lbl" style="margin-top:6px"><bdi>'+esc(money(cur))+'</bdi> / <bdi>'+esc(target>0?money(target):'—')+'</bdi></div>'+(id?'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn2" style="margin:0;padding:10px" data-gadd="'+esc(id)+'">'+t('addMoney')+'</button><button class="btn2" style="margin:0;padding:10px" data-gedit="'+esc(id)+'">✏️ '+t('edit')+'</button></div>':'')+'</div>'
 }
 function vGoals(){
  const c=calc();let h='<h2 style="margin-top:4px">'+t('goalsT')+'<button id="addGoal">'+t('addGoal')+'</button></h2>';
