@@ -123,7 +123,7 @@ const L={ar:{
  name:'الاسم',amount:'المبلغ',date:'التاريخ',cond:'شرط أو ملاحظة',inPlan:'محسوب بالخطة',hold:'موقف',recurring:'بيتكرر كل شهر',category:'التصنيف',
  collected:'انقبض',expected:'متوقع',onHold:'موقف',due:'مستحق',overdue:'متأخر',
  goalsT:'أهدافي',addGoal:'+ هدف جديد',addStep:'+ خطوة',target:'الهدف',savedAmt:'المجموع لهلأ',addMoney:'+ زيدي مبلغ',edit:'عدّلي',
- r3:'الاحتياطي (3 أشهر)',r6:'الاحتياطي الكامل (6 أشهر)',mom:'مشتريات لماما',k100:'أول 100,000 دينار',office:'صندوق المكتب',
+ r3:'الاحتياطي (مصاريف ثابتة)',r6:'الاحتياطي الكامل (مع المصروف الشخصي)',mom:'مشتريات لماما',k100:'أول 100,000 دينار',office:'صندوق المكتب',
  jo:'تسجيل شركة محاماة مدنية بالأردن',us:'شركة أمريكية لـ The Legal Gallery',stepsCost:'مجموع التكاليف',
  kHi:'أهلين! أنا كنان، مستشارك المالي 💜 اسأليني قبل ما تصرفي، أو احكيلي "صرفت 15 أكل" وأنا بسجلها.',
  sug:['قديش بقدر أصرف هالأسبوع؟','بقدر أشتري إشي ب 150؟','وين بتروح مصاريّ هالشهر؟','كيف وضع الاحتياطي؟'],
@@ -132,7 +132,7 @@ const L={ar:{
  speak:'🔊 اسمعي',autoSpeak:'كنان يقرأ ردوده بصوت',
  standing:'وين واقفة اليوم',rules:'قواعدي',fixed:'المصاريف الثابتة',addFixed:'+ مصروف ثابت',monthly:'شهري',yearly:'سنوي',dayOf:'يوم الاستحقاق',month:'الشهر (للسنوي)',freq:'كل',
  dated:'جاي بالتواريخ',risks:'ثغرات ومخاطر',tax:'ملاحظات الضريبة (المصدر الوحيد لكنان وباسل)',taxPh:'الصقي هون ملاحظات الضريبة من دليلك، مع أرقام المواد...',plans:'خطط الشركتين',disclaimer:'هاي مش استشارة ضريبية مرخصة. للقرارات الكبيرة اسألي المحاسب.',
- ruleList:['الاحتياطي = 3 أشهر من المصاريف الثابتة','الخرجية بتوقف طول ما الاحتياطي ناقص','أي شرا فوق 300 دينار بيروح لكنان أول','أمانات الموكلين منفصلة، ومش محسوبة من رصيدك أبداً','مراجعة كل أحد، وملخص بأول كل شهر'],
+ ruleList:['الاحتياطي = 3 أشهر من المصاريف الثابتة الشهرية','الخرجية بتوقف طول ما الاحتياطي ناقص','أي شرا فوق 300 دينار بيروح لكنان أول','أمانات الموكلين منفصلة، ومش محسوبة من رصيدك أبداً','مراجعة كل أحد، وملخص بأول كل شهر'],
  settings:'الإعدادات',apiKey:'مفتاح الـ API (من console.anthropic.com)',keyPh:'sk-ant-...',keySaved:'المفتاح محفوظ على هاد التلفون بس ✅',model:'عقل كنان',mSmart:'ذكي (Opus 5.5) — حوالي 1.6 سنت للرسالة',mCheap:'موفّر (Haiku 5.5) — حوالي 0.04 سنت للرسالة',
  budgetM:'الميزانية الشهرية',allowanceM:'الخرجية الشهرية',startDate:'تاريخ البداية',startOwn:'رصيدك أنا وقت البداية',startTrust:'أمانات الموكلين وقت البداية',reserveM:'كم شهر الاحتياطي',
  spendM:'صرف كنان هالشهر (تقريباً)',backup:'نسخة احتياطية',copyB:'انسخي النسخة الاحتياطية',shareB:'احفظي ملف النسخة',restore:'رجّعي من نسخة',restorePh:'الصقي النسخة هون...',restored:'رجعت البيانات ✅',copied:'انسخت! الصقيها بمشروع قسطاس 📋',badBackup:'النسخة مش مزبوطة',
@@ -154,7 +154,7 @@ const L={ar:{
  name:'Name',amount:'Amount',date:'Date',cond:'Condition or note',inPlan:'Counted in the plan',hold:'On hold',recurring:'Repeats monthly',category:'Category',
  collected:'Collected',expected:'Expected',onHold:'On hold',due:'Due',overdue:'Overdue',
  goalsT:'My goals',addGoal:'+ New goal',addStep:'+ Step',target:'Target',savedAmt:'Saved so far',addMoney:'+ Add amount',edit:'Edit',
- r3:'Reserve (3 months)',r6:'Full reserve (6 months)',mom:'Purchases for Mom',k100:'First 100,000 JD',office:'Office fund',
+ r3:'Reserve (fixed expenses)',r6:'Full reserve (with allowance)',mom:'Purchases for Mom',k100:'First 100,000 JD',office:'Office fund',
  jo:'Register a Jordanian civil law-firm company',us:'US company for The Legal Gallery',stepsCost:'Total cost',
  kHi:'Hi! I am Kinan, your money advisor 💜 Ask me before you spend, or tell me "spent 15 food" and I will log it.',
  sug:['How much can I spend this week?','Can I buy something for 150?','Where is my money going this month?','How is the reserve doing?'],
@@ -163,7 +163,7 @@ const L={ar:{
  speak:'🔊 Listen',autoSpeak:'Kinan reads replies aloud',
  standing:'Where I stand today',rules:'My money rules',fixed:'Fixed expenses',addFixed:'+ Fixed expense',monthly:'Monthly',yearly:'Yearly',dayOf:'Due day',month:'Month (for yearly)',freq:'Every',
  dated:'Coming up by date',risks:'Gaps and risks',tax:'Tax notes (the only source for Kinan and Basil)',taxPh:'Paste your tax notes here, with article numbers...',plans:'The two company plans',disclaimer:'This is not licensed tax advice. Ask the accountant for big decisions.',
- ruleList:['Reserve = 3 months of fixed expenses','Allowance pauses while the reserve is short','Any purchase over 300 JD goes to Kinan first','Client trust money is separate and never counted in my balance','Review every Sunday, summary on the 1st of each month'],
+ ruleList:['Reserve = 3 months of monthly fixed expenses','Allowance pauses while the reserve is short','Any purchase over 300 JD goes to Kinan first','Client trust money is separate and never counted in my balance','Review every Sunday, summary on the 1st of each month'],
  settings:'Settings',apiKey:'API key (from console.anthropic.com)',keyPh:'sk-ant-...',keySaved:'Key saved on this phone only ✅',model:"Kinan's brain",mSmart:'Smart (Opus 5.5) — about 1.6¢ a message',mCheap:'Saver (Haiku 5.5) — about 0.04¢ a message',
  budgetM:'Monthly budget',allowanceM:'Monthly allowance',startDate:'Start date',startOwn:'My own balance at start',startTrust:'Client trust at start',reserveM:'Reserve months',
  spendM:'Kinan spend this month (approx.)',backup:'Backup',copyB:'Copy backup',shareB:'Save backup file',restore:'Restore from backup',restorePh:'Paste the backup here...',restored:'Data restored ✅',copied:'Copied! Paste it in your قسطاس project 📋',badBackup:'That backup is not valid',
@@ -213,10 +213,10 @@ function calc(){
  for(const x of S.tx){const a=num(x.a);
   if(x.k==='in')own+=a;else if(x.k==='out')own-=a;else if(x.k==='tin')trust+=a;else if(x.k==='tout')trust-=a;
   if(ym(x.d)===m){if(x.k==='out'){spentM+=a;if(PERSONAL.includes(x.c))allowUsed+=a}if(x.k==='in')incM+=a}}
- const mFixed=S.fixed.reduce((s,f)=>s+(f.f==='y'?num(f.a)/12:num(f.a)),0);
- const rT=mFixed*num(S.reserveMonths||3);const rShort=Math.max(0,rT-own);
+ const mFixed=S.fixed.filter(f=>f.f!=='y').reduce((s,f)=>s+num(f.a),0);
+ const rT=mFixed*num(S.reserveMonths||3),fullT=(mFixed+num(S.allowance))*num(S.reserveMonths||3);const rShort=Math.max(0,rT-own);
  const allowLeft=num(S.allowance)-allowUsed;
- return{own,trust,spentM,incM,mFixed,rT,rShort,allowLeft,allowUsed,rPct:rT>0?Math.min(1,Math.max(0,own/rT)):0}
+ return{own,trust,spentM,incM,mFixed,rT,fullT,rShort,allowLeft,allowUsed,rPct:rT>0?Math.min(1,Math.max(0,own/rT)):0}
 }
 function upcoming(){
  const a=[];
@@ -324,7 +324,7 @@ function gBar(name,cur,target,col,id){
 function vGoals(){
  const c=calc();let h='<h2 style="margin-top:4px">'+t('goalsT')+'<button id="addGoal">'+t('addGoal')+'</button></h2>';
  h+=gBar(t('r3'),Math.max(0,c.own),c.mFixed*num(S.reserveMonths||3),'var(--in)');
- h+=gBar(t('r6'),Math.max(0,c.own),c.mFixed*6,'var(--in)');
+ h+=gBar(t('r6'),Math.max(0,c.own),c.fullT,'var(--in)');
  h+=gBar(t('k100'),Math.max(0,c.own),100000,'var(--tr)');
  for(const g of S.goals)h+=gBar(nm(g.n),num(g.saved),num(g.target),'var(--vi)',g.id);
  h+='<h2>'+t('plans')+'</h2>';
@@ -488,7 +488,7 @@ const TOOLS=[
 function status(){
  const c=calc(),m=ym(today()),byCat={};for(const x of S.tx)if(x.k==='out'&&ym(x.d)===m)byCat[x.c]=(byCat[x.c]||0)+num(x.a);
  const wk=new Date();wk.setDate(wk.getDate()-6);const w=iso(wk);let spentWeek=0;for(const x of S.tx)if(x.k==='out'&&x.d>=w)spentWeek+=num(x.a);
- return{today:today(),own_balance:c.own,client_trust_held_not_hers:c.trust,monthly_fixed_expenses:c.mFixed,reserve_target:c.rT,reserve_short_by:c.rShort,allowance_paused:c.rT>0&&c.rShort>0,
+ return{today:today(),own_balance:c.own,client_trust_held_not_hers:c.trust,monthly_fixed_expenses:c.mFixed,reserve_target:c.rT,full_reserve_target_with_allowance:c.fullT,reserve_short_by:c.rShort,allowance_paused:c.rT>0&&c.rShort>0,
   monthly_allowance:num(S.allowance),allowance_used_this_month:c.allowUsed,monthly_budget:num(S.budget),spent_this_month:c.spentM,spent_last_7_days:spentWeek,income_this_month:c.incM,spent_by_category_this_month:byCat,
   fixed_expenses:S.fixed.map(f=>({name:f.n,amount:num(f.a),freq:f.f==='y'?'yearly':'monthly',due_day:f.day||null})),
   upcoming:upcoming().slice(0,12).map(u=>({type:u.kind,name:u.n,amount:u.a,date:u.d||null,condition:u.cond||null})),
