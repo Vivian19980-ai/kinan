@@ -84,7 +84,8 @@ nav button span{font-size:21px;filter:grayscale(1);opacity:.7}nav button.on{colo
 .msg{max-width:86%;padding:11px 14px;border-radius:20px;font-size:15px;white-space:pre-wrap;word-wrap:break-word;-webkit-user-select:text;user-select:text}
 .msg.u{align-self:flex-end;background:var(--vi);color:#fff;border-end-end-radius:6px}
 .msg.k{align-self:flex-start;background:var(--card);border-end-start-radius:6px}
-.msg.k .sp{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.acts{display:flex;gap:14px;margin-top:6px;font-size:13px}.acts button{color:var(--mute);min-height:28px;padding:0}.msg.u .acts button{color:#ffffffcc}
+.clr{display:block;margin:0 auto 6px;font-size:13px;color:var(--mute);padding:6px 12px}
 .compose{position:fixed;inset-inline:0;bottom:calc(64px + var(--sb));padding:8px 12px;background:var(--bg);display:flex;gap:8px;align-items:flex-end;z-index:4;border-top:1px solid var(--line)}
 .compose textarea{flex:1;resize:none;max-height:120px}
 .send{width:48px;height:48px;border-radius:16px;background:var(--grad);font-size:20px;flex:none;color:#fff}
@@ -131,7 +132,7 @@ const L={ar:{
  sug:['قديش بقدر أصرف هالأسبوع؟','بقدر أشتري إشي ب 150؟','وين بتروح مصاريّ هالشهر؟','كيف وضع الاحتياطي؟'],
  type:'اكتبي لكنان...',micHint:'🎙️ للحكي: اضغطي المايك على كيبورد الآيفون',thinking:'كنان بيفكر...',
  noKey:'كنان محتاج مفتاح الـ API. افتحي ⚙️ الإعدادات وحطيه هناك.',noCredit:'خلص رصيد الـ API، فكنان ساكت. باقي التطبيق شغال عادي. إذا بدك إياه يرجع: اشتري رصيد من console.anthropic.com أو حوليه لاشتراك Claude.',keyBad:'المفتاح مش مزبوط. تأكدي منه بالإعدادات.',netErr:'في مشكلة بالنت، جربي كمان شوي.',
- speak:'🔊 اسمعي',autoSpeak:'كنان يقرأ ردوده بصوت',
+ speak:'🔊 اسمعي',clearChat:'امسحي كل المحادثة',editNote:'عدلي رسالتك وابعتيها من جديد ✏️',autoSpeak:'كنان يقرأ ردوده بصوت',
  standing:'وين واقفة اليوم',rules:'قواعدي',fixed:'المصاريف الثابتة',addFixed:'+ مصروف ثابت',monthly:'شهري',yearly:'سنوي',dayOf:'يوم الاستحقاق',month:'الشهر (للسنوي)',freq:'كل',
  dated:'جاي بالتواريخ',risks:'ثغرات ومخاطر',tax:'ملاحظات الضريبة (المصدر الوحيد لكنان وباسل)',taxPh:'الصقي هون ملاحظات الضريبة من دليلك، مع أرقام المواد...',plans:'خطط الشركتين',disclaimer:'هاي مش استشارة ضريبية مرخصة. للقرارات الكبيرة اسألي المحاسب.',
  ruleList:['الاحتياطي = 3 أشهر من المصاريف الثابتة الشهرية','الخرجية بتوقف طول ما الاحتياطي ناقص','أي شرا فوق 300 دينار بيروح لكنان أول','أمانات الموكلين منفصلة، ومش محسوبة من رصيدك أبداً','مراجعة كل أحد، وملخص بأول كل شهر'],
@@ -162,7 +163,7 @@ const L={ar:{
  sug:['How much can I spend this week?','Can I buy something for 150?','Where is my money going this month?','How is the reserve doing?'],
  type:'Message Kinan...',micHint:'🎙️ To talk: tap the mic on your iPhone keyboard',thinking:'Kinan is thinking...',
  noKey:'Kinan needs an API key. Open ⚙️ Settings and paste it there.',noCredit:'API credit has run out, so Kinan is quiet. The rest of the app works as usual. To bring him back, buy credit at console.anthropic.com or switch him to your Claude plan.',keyBad:'The key is not right. Check it in Settings.',netErr:'Connection problem, try again shortly.',
- speak:'🔊 Listen',autoSpeak:'Kinan reads replies aloud',
+ speak:'🔊 Listen',clearChat:'Clear the whole chat',editNote:'Edit your message and send it again ✏️',autoSpeak:'Kinan reads replies aloud',
  standing:'Where I stand today',rules:'My money rules',fixed:'Fixed expenses',addFixed:'+ Fixed expense',monthly:'Monthly',yearly:'Yearly',dayOf:'Due day',month:'Month (for yearly)',freq:'Every',
  dated:'Coming up by date',risks:'Gaps and risks',tax:'Tax notes (the only source for Kinan and Basil)',taxPh:'Paste your tax notes here, with article numbers...',plans:'The two company plans',disclaimer:'This is not licensed tax advice. Ask the accountant for big decisions.',
  ruleList:['Reserve = 3 months of monthly fixed expenses','Allowance pauses while the reserve is short','Any purchase over 300 JD goes to Kinan first','Client trust money is separate and never counted in my balance','Review every Sunday, summary on the 1st of each month'],
@@ -355,7 +356,7 @@ function vGuide(){
 }
 function vKinan(){
  const msgs=S.chat.length?S.chat:[{r:'k',t:t('kHi')}];
- return'<div class="chat" id="chat">'+msgs.map((m,i)=>'<div class="msg '+(m.r==='u'?'u':'k')+'">'+esc(m.t)+(m.r!=='u'&&canSpeak()?'<button class="sp" data-speak="'+i+'">'+t('speak')+'</button>':'')+'</div>').join('')+'</div>'+
+ return'<div class="chat" id="chat">'+(S.chat.length?'<button class="clr" id="chatClear">🧹 '+t('clearChat')+'</button>':'')+msgs.map((m,i)=>'<div class="msg '+(m.r==='u'?'u':'k')+'">'+esc(m.t)+(S.chat.length?'<div class="acts">'+(m.r!=='u'&&canSpeak()?'<button data-speak="'+i+'">'+t('speak')+'</button>':'')+(m.r==='u'?'<button data-cedit="'+i+'">✏️ '+t('edit')+'</button>':'')+'<button data-cdel="'+i+'">🗑 '+t('del')+'</button></div>':(canSpeak()?'<div class="acts"><button data-speak="0">'+t('speak')+'</button></div>':''))+'</div>').join('')+'</div>'+
  (S.chat.length<2?'<div class="chips" style="flex-wrap:wrap">'+t('sug').map(s=>'<button class="chip" data-sug="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>':'')+
  '<div class="hint">'+(SR?'':t('micHint'))+'</div><div style="height:70px"></div>'
 }
@@ -384,6 +385,9 @@ document.addEventListener('click',e=>{
  if(d.f){filter=d.f;return render()}
  if(d.ask){go('kinan');return sendKinan(d.ask)}
  if(d.sug)return sendKinan(d.sug);
+ if(d.cdel){if(b.dataset.sure){S.chat.splice(+d.cdel,1);persist();render()}else{b.dataset.sure=1;b.textContent=t('sure')}return}
+ if(d.cedit){const i=+d.cedit,tx=S.chat[i].t;S.chat=S.chat.slice(0,i);persist();render();const k=$('kIn');k.value=tx;k.focus();k.oninput&&k.oninput();return toast(t('editNote'))}
+ if(b.id==='chatClear'){if(b.dataset.sure){S.chat=[];persist();render()}else{b.dataset.sure=1;b.textContent=t('sure')}return}
  if(d.speak)return speak(S.chat[+d.speak]?.t||t('kHi'));
  if(d.del){if(b.dataset.sure){S.tx=S.tx.filter(x=>x.id!==d.del);persist();render()}else{b.dataset.sure=1;b.textContent=t('sure')}return}
  if(d.due){const du=S.dues.find(x=>x.id===d.due);return form(t('got')+': '+du.n,[{k:'a',l:t('amount'),type:'number',v:du.a}],o=>{du.got=true;du.gotAt=today();addTx({k:'in',a:num(o.a),c:'fees',n:du.n})})}
