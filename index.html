@@ -56,7 +56,8 @@ h2 button{font-size:13px;color:var(--vi);font-weight:500}
 nav{position:fixed;inset-inline:0;bottom:0;background:#1a1122ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + var(--sb));border-top:1px solid var(--line);z-index:5}
 nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);gap:2px;min-height:44px}
 nav button span{font-size:21px;filter:grayscale(1);opacity:.7}nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
-.fab{position:fixed;bottom:calc(78px + var(--sb));inset-inline-end:20px;width:62px;height:62px;border-radius:22px;background:var(--grad);font-size:32px;color:#fff;box-shadow:0 10px 30px #d9479b66;z-index:6;display:grid;place-items:center}
+.fab{position:fixed;bottom:calc(78px + var(--sb));inset-inline-end:20px;width:62px;height:62px;border-radius:22px;background:var(--grad);font-size:32px;color:#fff;box-shadow:0 10px 30px #d9479b66;z-index:6;display:grid;place-items:center;transition:transform .25s ease,opacity .25s}
+.fab.hide{transform:translateY(40px) scale(.6);opacity:0;pointer-events:none}
 .sheetbg{position:fixed;inset:0;background:#000a;z-index:20;display:none}.sheetbg.on{display:block}
 .sheet{visibility:hidden;position:fixed;inset-inline:0;bottom:0;background:var(--card);border-radius:28px 28px 0 0;padding:10px 18px calc(18px + var(--sb));z-index:21;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .28s ease,visibility .28s}
 .sheet.on{transform:none;visibility:visible}
@@ -361,6 +362,7 @@ function vKinan(){
 
 /* ---------- render ---------- */
 function render(){
+ $('fab').classList.remove('hide');
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
  const h=new Date().getHours();$('greet').textContent=h>=5&&h<12?t('morning'):h>=12&&h<17?t('afternoon'):t('evening');
  $('today').textContent=fd(today());$('langBtn').textContent=S.lang==='ar'?'EN':'ع';
@@ -420,6 +422,7 @@ function fixedForm(f){
   f?'<button class="btn2" id="fDel" data-id="'+esc(f.id)+'" style="color:var(--out)">'+t('del')+'</button>':'')
 }
 $('fab').onclick=openAdd;
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY,f=$('fab');if(y>lastY+6&&y>80)f.classList.add('hide');else if(y<lastY-6||y<80)f.classList.remove('hide');lastY=y},{passive:true});
 $('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';persist();render()};
 $('setBtn').onclick=openSettings;
 
