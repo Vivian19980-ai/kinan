@@ -132,7 +132,7 @@ const L={ar:{
  sug:['قديش بقدر أصرف هالأسبوع؟','بقدر أشتري إشي ب 150؟','وين بتروح مصاريّ هالشهر؟','كيف وضع الاحتياطي؟'],
  type:'اكتبي لكنان...',micHint:'🎙️ للحكي: اضغطي المايك على كيبورد الآيفون',thinking:'كنان بيفكر...',
  noKey:'كنان محتاج مفتاح الـ API. افتحي ⚙️ الإعدادات وحطيه هناك.',noCredit:'خلص رصيد الـ API، فكنان ساكت. باقي التطبيق شغال عادي. إذا بدك إياه يرجع: اشتري رصيد من console.anthropic.com أو حوليه لاشتراك Claude.',keyBad:'المفتاح مش مزبوط. تأكدي منه بالإعدادات.',netErr:'في مشكلة بالنت، جربي كمان شوي.',
- speak:'🔊 اسمعي',clearChat:'امسحي كل المحادثة',editNote:'عدلي رسالتك وابعتيها من جديد ✏️',autoSpeak:'كنان يقرأ ردوده بصوت',
+ speak:'🔊 اسمعي',ghTok:'مفتاح GitHub (للحفظ التلقائي)',ghRepo:'مكان الحفظ على GitHub',synced:'☁️ آخر حفظ تلقائي: ',syncErr:'⚠️ ما زبط الحفظ التلقائي: ',noSync:'☁️ الحفظ التلقائي مش مفعل لسا',syncBtn:'☁️ احفظي على GitHub هلأ',pullBtn:'☁️ رجّعي من GitHub',syncing:'☁️ عم بحفظ...',sErr401:'مفتاح GitHub غلط أو خلص',sErr404:'ما لقيت مكان الحفظ',sErrNet:'ما في نت، رح أحاول بعدين',sRemote:'في نسخة على GitHub فيها سجلاتك وما رح أكتب فوقها. اكبسي رجّعي من GitHub',clearChat:'امسحي كل المحادثة',editNote:'عدلي رسالتك وابعتيها من جديد ✏️',autoSpeak:'كنان يقرأ ردوده بصوت',
  standing:'وين واقفة اليوم',rules:'قواعدي',fixed:'المصاريف الثابتة',addFixed:'+ مصروف ثابت',monthly:'شهري',yearly:'سنوي',dayOf:'يوم الاستحقاق',month:'الشهر (للسنوي)',freq:'كل',
  dated:'جاي بالتواريخ',risks:'ثغرات ومخاطر',tax:'ملاحظات الضريبة (المصدر الوحيد لكنان وباسل)',taxPh:'الصقي هون ملاحظات الضريبة من دليلك، مع أرقام المواد...',plans:'خطط الشركتين',disclaimer:'هاي مش استشارة ضريبية مرخصة. للقرارات الكبيرة اسألي المحاسب.',
  ruleList:['الاحتياطي = 3 أشهر من المصاريف الثابتة الشهرية','الخرجية بتوقف طول ما الاحتياطي ناقص','أي شرا فوق 300 دينار بيروح لكنان أول','أمانات الموكلين منفصلة، ومش محسوبة من رصيدك أبداً','مراجعة كل أحد، وملخص بأول كل شهر'],
@@ -163,7 +163,7 @@ const L={ar:{
  sug:['How much can I spend this week?','Can I buy something for 150?','Where is my money going this month?','How is the reserve doing?'],
  type:'Message Kinan...',micHint:'🎙️ To talk: tap the mic on your iPhone keyboard',thinking:'Kinan is thinking...',
  noKey:'Kinan needs an API key. Open ⚙️ Settings and paste it there.',noCredit:'API credit has run out, so Kinan is quiet. The rest of the app works as usual. To bring him back, buy credit at console.anthropic.com or switch him to your Claude plan.',keyBad:'The key is not right. Check it in Settings.',netErr:'Connection problem, try again shortly.',
- speak:'🔊 Listen',clearChat:'Clear the whole chat',editNote:'Edit your message and send it again ✏️',autoSpeak:'Kinan reads replies aloud',
+ speak:'🔊 Listen',ghTok:'GitHub token (for auto backup)',ghRepo:'Backup location on GitHub',synced:'☁️ Last auto backup: ',syncErr:'⚠️ Auto backup failed: ',noSync:'☁️ Auto backup is not on yet',syncBtn:'☁️ Back up to GitHub now',pullBtn:'☁️ Restore from GitHub',syncing:'☁️ Backing up...',sErr401:'GitHub token is wrong or expired',sErr404:'Backup location not found',sErrNet:'No connection, will retry later',sRemote:'GitHub has a backup with your records, so I will not overwrite it. Tap Restore from GitHub',clearChat:'Clear the whole chat',editNote:'Edit your message and send it again ✏️',autoSpeak:'Kinan reads replies aloud',
  standing:'Where I stand today',rules:'My money rules',fixed:'Fixed expenses',addFixed:'+ Fixed expense',monthly:'Monthly',yearly:'Yearly',dayOf:'Due day',month:'Month (for yearly)',freq:'Every',
  dated:'Coming up by date',risks:'Gaps and risks',tax:'Tax notes (the only source for Kinan and Basil)',taxPh:'Paste your tax notes here, with article numbers...',plans:'The two company plans',disclaimer:'This is not licensed tax advice. Ask the accountant for big decisions.',
  ruleList:['Reserve = 3 months of monthly fixed expenses','Allowance pauses while the reserve is short','Any purchase over 300 JD goes to Kinan first','Client trust money is separate and never counted in my balance','Review every Sunday, summary on the 1st of each month'],
@@ -192,7 +192,9 @@ const DEF=()=>({v:1,setup:false,lang:'ar',startDate:iso(new Date()),startOwn:0,s
  plans:[{id:'jo',n:'jo',hold:false,steps:[]},{id:'us',n:'us',hold:true,steps:[]}],guide:''});
 let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=DEF()}
 let apiKey='';try{apiKey=localStorage.getItem('kinan.key')||''}catch(e){}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ storage')}};
+let ghTok='',ghRepo='Vivian19980-ai/kinan-data',syncSt=null,syncT=null,syncing=false,syncAgain=false;const shas={};
+try{ghTok=localStorage.getItem('kinan.gh')||'';ghRepo=localStorage.getItem('kinan.ghrepo')||ghRepo;syncSt=JSON.parse(localStorage.getItem('kinan.sync')||'null')}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ storage')}queueSync()};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let tab=location.hash.slice(1)||'home',filter='all';
 if(!['home','log','goals','kinan','guide'].includes(tab))tab='home';
@@ -435,6 +437,8 @@ function openSettings(){
  const m=ym(today()),sp=(S.spend[m]||0);
  form(t('settings'),[
   {k:'key',l:t('apiKey'),type:'password',v:apiKey,ph:t('keyPh')},
+  {k:'gh',l:t('ghTok'),type:'password',v:ghTok,ph:'github_pat_...'},
+  {k:'ghrepo',l:t('ghRepo'),v:ghRepo},
   {k:'model',l:t('model'),type:'select',opts:[['claude-opus-5-5',t('mSmart')],['claude-haiku-5-5',t('mCheap')]],v:S.model},
   {k:'autoSpeak',l:t('autoSpeak'),type:'check',v:S.autoSpeak},
   {k:'budget',l:t('budgetM'),type:'number',v:S.budget||''},
@@ -444,18 +448,64 @@ function openSettings(){
   {k:'startOwn',l:t('startOwn'),type:'number',v:S.startOwn},
   {k:'startTrust',l:t('startTrust'),type:'number',v:S.startTrust}],
   o=>{apiKey=o.key.trim();try{localStorage.setItem('kinan.key',apiKey)}catch(e){}
+   const ng=o.gh.trim(),nr=(o.ghrepo||'').trim()||ghRepo;if(ng!==ghTok||nr!==ghRepo){ghTok=ng;ghRepo=nr;for(const k in shas)delete shas[k];try{localStorage.setItem('kinan.gh',ghTok);localStorage.setItem('kinan.ghrepo',ghRepo)}catch(e){}setTimeout(syncNow,100)}
    Object.assign(S,{model:o.model,autoSpeak:o.autoSpeak,budget:num(o.budget),allowance:num(o.allowance),reserveMonths:num(o.reserveMonths)||3,startDate:o.startDate,startOwn:num(o.startOwn),startTrust:num(o.startTrust)});
    if(apiKey)toast(t('keySaved'))},
   '<p class="lbl" style="text-align:center;margin:14px 0 4px">'+t('spendM')+': <span class="ltr">$'+sp.toFixed(3)+'</span></p>'+
-  '<h2>'+t('backup')+'</h2><button class="btn2" id="bCopy">📋 '+t('copyB')+'</button><button class="btn2" id="bShare">💾 '+t('shareB')+'</button><textarea class="inp" id="bIn" rows="3" style="margin-top:8px" placeholder="'+t('restorePh')+'"></textarea><button class="btn2" id="bRestore">♻️ '+t('restore')+'</button>');
+  '<h2>'+t('backup')+'</h2><p class="lbl" id="syncSt" style="text-align:center">'+esc(syncLabel())+'</p>'+(ghTok?'<button class="btn2" id="bSync">'+t('syncBtn')+'</button><button class="btn2" id="bPull">'+t('pullBtn')+'</button>':'')+'<button class="btn2" id="bCopy">📋 '+t('copyB')+'</button><button class="btn2" id="bShare">💾 '+t('shareB')+'</button><textarea class="inp" id="bIn" rows="3" style="margin-top:8px" placeholder="'+t('restorePh')+'"></textarea><button class="btn2" id="bRestore">♻️ '+t('restore')+'</button>');
  const s=$('sheet');
  s.querySelector('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(backupText());toast(t('copied'))}catch(e){s.querySelector('#bIn').value=backupText();s.querySelector('#bIn').select()}};
  s.querySelector('#bShare').onclick=async()=>{const f=new File([backupText()],'kinan-backup-'+today()+'.json',{type:'application/json'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
+ const bs=s.querySelector('#bSync');if(bs)bs.onclick=async()=>{s.querySelector('#syncSt').textContent=t('syncing');await syncNow();s.querySelector('#syncSt').textContent=syncLabel()};
+ const bp=s.querySelector('#bPull');if(bp)bp.onclick=async()=>{if(!bp.dataset.sure){bp.dataset.sure=1;bp.textContent=t('sure');return}
+  try{const o=await pullGh();S=Object.assign(DEF(),o);delete S.app;delete S.synced;persist();closeSheet();render();toast(t('restored'))}catch(e){toast(t('syncErr')+errText(e))}};
  s.querySelector('#bRestore').onclick=()=>{try{const o=JSON.parse(s.querySelector('#bIn').value);if(!o||!Array.isArray(o.tx))throw 0;S=Object.assign(DEF(),o);persist();closeSheet();render();toast(t('restored'))}catch(e){toast(t('badBackup'))}};
 }
 function backupText(){return JSON.stringify(Object.assign({app:'Kinan Finance',exported:today()},S))}
+/* ---------- auto backup to a private GitHub repo ---------- */
+function syncLabel(){if(!ghTok)return t('noSync');const x=syncSt;if(!x)return t('noSync');const d=new Date(x.at);const hm=fd(iso(d))+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return x.ok?t('synced')+hm:t('syncErr')+errText(x.err)}
+function errText(e){e=String(e);return e==='401'||e==='403'?t('sErr401'):e==='404'?t('sErr404'):e==='net'?t('sErrNet'):e==='remote'?t('sRemote'):e}
+const b64e=x=>btoa(unescape(encodeURIComponent(x))),b64d=x=>decodeURIComponent(escape(atob(x.replace(/\n/g,''))));
+async function gh(path,opt){opt=opt||{};let r;try{r=await fetch('https://api.github.com/repos/'+ghRepo+'/contents/'+path,{method:opt.method||'GET',body:opt.body,cache:'no-store',headers:Object.assign({'Authorization':'Bearer '+ghTok,'Accept':'application/vnd.github+json'},opt.body?{'Content-Type':'application/json'}:{})})}catch(e){throw'net'}return r}
+async function putFile(path,text,msg){
+ for(let a=0;a<3;a++){
+  if(shas[path]===undefined){const r=await gh(path);if(r.status===200)shas[path]=(await r.json()).sha;else if(r.status===404)shas[path]=null;else throw String(r.status)}
+  const body={message:msg,content:b64e(text)};if(shas[path])body.sha=shas[path];
+  const r=await gh(path,{method:'PUT',body:JSON.stringify(body)});
+  if(r.ok){shas[path]=(await r.json()).content.sha;return}
+  if(r.status===409||r.status===422){delete shas[path];continue}
+  throw String(r.status)}
+ throw'conflict'}
+async function pullGh(){const r=await gh('kinan-data.json');if(!r.ok)throw String(r.status);const j=await r.json();shas['kinan-data.json']=j.sha;const o=JSON.parse(b64d(j.content));if(!o||!Array.isArray(o.tx))throw'bad';return o}
+function queueSync(){if(!ghTok)return;clearTimeout(syncT);syncT=setTimeout(syncNow,4000)}
+async function syncNow(){
+ syncT=null;if(!ghTok)return;if(syncing){syncAgain=true;return}syncing=true;
+ try{if(!S.tx.length){const r=await gh('kinan-data.json');if(r.status===200){const j=await r.json();shas['kinan-data.json']=j.sha;let o=null;try{o=JSON.parse(b64d(j.content))}catch(e){}if(o&&o.tx&&o.tx.length)throw'remote'}}
+  const d=new Date(),msg='Kinan backup '+iso(d)+' '+d.toTimeString().slice(0,5);
+  await putFile('kinan-data.json',JSON.stringify(Object.assign({app:'Kinan Finance',synced:d.toISOString()},S),null,1),msg);
+  await putFile('kinan-log.md',logMd(),msg);
+  syncSt={ok:true,at:Date.now()}}
+ catch(e){syncSt={ok:false,at:Date.now(),err:String(e)}}
+ finally{try{localStorage.setItem('kinan.sync',JSON.stringify(syncSt))}catch(e){}syncing=false;if(syncAgain){syncAgain=false;queueSync()}}}
+function logMd(){
+ const c=calc(),r2=x=>Math.round(x*100)/100,o=[],cl=x=>String(x==null?'':x).replace(/\|/g,'/').replace(/\n/g,' ');
+ o.push('# Kinan Finance: live log','','Written automatically by the Kinan app on Vivian\'s iPhone after every change. Amounts in JD. Updated '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC.','');
+ o.push('## Now','- Own balance: '+r2(c.own),'- Client trust held (NOT hers): '+r2(c.trust),'- Monthly fixed expenses: '+r2(c.mFixed),'- Reserve target: '+r2(c.rT)+' | short by: '+r2(c.rShort),'- Full reserve target (with allowance): '+r2(c.fullT),
+  '- Monthly budget: '+num(S.budget)+' | spent this month: '+r2(c.spentM)+' | income this month: '+r2(c.incM),'- Allowance: '+num(S.allowance)+' | used this month: '+r2(c.allowUsed)+(c.rT>0&&c.rShort>0?' | PAUSED (reserve short)':''),'- Start point '+S.startDate+': own '+S.startOwn+', trust '+S.startTrust,'');
+ o.push('## Coming up');for(const u of upcoming())o.push('- '+(u.d||'no date')+' | '+(u.kind==='due'?'client due':'bill')+' | '+cl(u.n)+' | '+u.a+(u.cond?' | '+cl(u.cond):''));
+ o.push('','## Client dues');for(const d of S.dues)o.push('- '+cl(d.n)+' | '+d.a+' | '+(d.d||'-')+' | '+(d.got?'COLLECTED '+(d.gotAt||''):'open')+(d.inPlan?'':' | not in plan')+(d.cond?' | '+cl(d.cond):''));
+ o.push('','## Bills and obligations');for(const b of S.bills)o.push('- '+cl(b.n)+' | '+b.a+' | '+(b.d||'-')+' | '+(b.paid?'PAID '+(b.paidAt||''):b.hold?'on hold':'open')+(b.rec?' | monthly':''));
+ o.push('','## Fixed expenses');for(const f of S.fixed)o.push('- '+cl(f.n)+' | '+f.a+' | '+(f.f==='y'?'yearly, month '+(f.m||'?'):'monthly')+(f.day?' | day '+f.day:''));
+ o.push('','## Goals');for(const g of S.goals)o.push('- '+cl(nm(g.n))+' | saved '+g.saved+' of '+g.target);
+ for(const p of S.plans){o.push('','## Plan: '+cl(nm(p.n))+(p.hold?' (on hold)':''));for(const x of p.steps)o.push('- ['+(x.done?'x':' ')+'] '+cl(x.t)+(num(x.cost)?' | '+x.cost:''))}
+ const KN={in:'income',out:'expense',tin:'trust in',tout:'trust out'};
+ o.push('','## All transactions (newest first)','','| Date | Type | Amount | Category | Note |','|---|---|---|---|---|');
+ for(const x of S.tx.slice().sort((a,b)=>(b.d+b.at).localeCompare(a.d+a.at)))o.push('| '+x.d+' | '+KN[x.k]+' | '+x.a+' | '+x.c+' | '+cl(x.n)+' |');
+ o.push('','## Last chat with Kinan');for(const m of S.chat.slice(-20))o.push('- '+(m.r==='u'?'Vivian':'Kinan')+': '+cl(m.t));
+ return o.join('\n')+'\n'}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncT){clearTimeout(syncT);syncNow()}});
 
 function setup(){
  openSheet('<h2 style="margin-top:0">'+t('setupT')+'</h2><p class="lbl">'+t('setupS')+'</p>'+
